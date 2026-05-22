@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지역의사선발전형 안내 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+:root {
+  --navy: #0d2240;
+  --blue: #1a4fa0;
+  --sky: #2e86de;
+  --accent: #e84545;
+  --gold: #e09500;
+  --green: #1a8a4a;
+  --light: #f2f5fb;
+  --white: #ffffff;
+  --gray: #5f6e8a;
+  --lgray: #8a97b0;
+  --border: #d4dff0;
+  --border-light: #e8edf8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--light);
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ─────────────────────────── */
+.hd {
+  background: linear-gradient(140deg, #0a1d38 0%, #1a4fa0 100%);
+  color: #fff;
+  padding: 20px 16px 14px;
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 200;
+  box-shadow: 0 3px 16px rgba(10,29,56,.35);
+}
+.hd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.hd-badge {
+  background: var(--accent); color: #fff;
+  font-size: 9px; font-weight: 700; letter-spacing: .8px;
+  padding: 3px 7px; border-radius: 4px; flex-shrink: 0;
+}
+.hd-title { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; }
+.hd-sub { font-size: 11px; opacity: .6; margin-top: 1px; }
+
+/* search */
+.srch { position: relative; }
+.srch input {
+  width: 100%; padding: 10px 36px 10px 38px;
+  border: none; border-radius: 9px;
+  background: rgba(255,255,255,.14);
+  color: #fff; font-family: inherit; font-size: 13px;
+  outline: none; transition: background .2s;
+}
+.srch input::placeholder { color: rgba(255,255,255,.45); }
+.srch input:focus { background: rgba(255,255,255,.22); }
+.srch-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 14px; opacity: .55; }
+.srch-x {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,.25); border: none; color: #fff;
+  width: 20px; height: 20px; border-radius: 50%; cursor: pointer;
+  font-size: 10px; display: none; align-items: center; justify-content: center;
+}
+
+/* ── TABS ─────────────────────────── */
+.tabs {
+  display: flex; overflow-x: auto;
+  background: var(--white);
+  border-bottom: 2px solid var(--border);
+  scrollbar-width: none; padding: 0 4px;
+  position: fixed;
+  top: 0;
+  left: 0; right: 0;
+  z-index: 150;
+  box-shadow: 0 2px 8px rgba(13,34,64,.08);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0; padding: 11px 13px;
+  font-family: inherit; font-size: 12px; font-weight: 500;
+  color: var(--lgray); background: none; border: none; cursor: pointer;
+  border-bottom: 2.5px solid transparent; margin-bottom: -2px;
+  white-space: nowrap; transition: color .2s, border-color .2s;
+}
+.tab.on { color: var(--blue); border-bottom-color: var(--blue); font-weight: 700; }
+
+/* ── MAIN ─────────────────────────── */
+.main { padding: 14px 14px 40px; max-width: 720px; margin: 0 auto; }
+
+/* section visibility */
+.sec { display: none; }
+.sec.on { display: block; }
+
+/* ── SEARCH RESULTS ─────────────────── */
+.sr { display: none; }
+.sr.on { display: block; }
+.sr-count {
+  font-size: 12px; color: var(--gray);
+  padding: 8px 12px; background: var(--white);
+  border-radius: 8px; border-left: 3px solid var(--sky);
+  margin-bottom: 10px;
+}
+.sr-item {
+  background: var(--white); border-radius: 11px;
+  padding: 13px 15px; margin-bottom: 8px;
+  border: 1px solid var(--border); cursor: pointer;
+  transition: box-shadow .18s;
+}
+.sr-item:hover { box-shadow: 0 4px 18px rgba(13,34,64,.11); }
+.sr-sec { font-size: 10px; color: var(--sky); font-weight: 700; letter-spacing: .5px; margin-bottom: 3px; }
+.sr-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.sr-text { font-size: 12px; color: var(--gray); line-height: 1.55; }
+mark { background: #fff3a0; color: var(--navy); padding: 0 1px; border-radius: 2px; }
+
+/* ── CARD GRID ─────────────────────── */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+.kcard {
+  background: var(--white); border-radius: 13px;
+  padding: 15px 14px; border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.kcard::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  border-radius: 13px 13px 0 0;
+}
+.kcard.c-blue::after  { background: var(--blue); }
+.kcard.c-red::after   { background: var(--accent); }
+.kcard.c-gold::after  { background: var(--gold); }
+.kcard.c-sky::after   { background: var(--sky); }
+.kcard .lbl { font-size: 10px; color: var(--lgray); font-weight: 500; margin-bottom: 3px; }
+.kcard .val { font-size: 21px; font-weight: 700; line-height: 1.1; }
+.kcard .sub { font-size: 10px; color: var(--lgray); margin-top: 4px; }
+
+/* ── INFO BLOCK ─────────────────────── */
+.ib {
+  background: var(--white); border-radius: 13px;
+  padding: 16px 15px; margin-bottom: 11px;
+  border: 1px solid var(--border);
+}
+.ib-h {
+  font-size: 13px; font-weight: 700; color: var(--navy);
+  margin-bottom: 11px; display: flex; align-items: center; gap: 7px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 9px; font-weight: 700; letter-spacing: .4px;
+  padding: 2px 6px; border-radius: 4px;
+  background: var(--blue); color: #fff;
+}
+.tag.red  { background: var(--accent); }
+.tag.gold { background: var(--gold); color: #fff; }
+.tag.green { background: var(--green); }
+
+/* ── TABLE ─────────────────────────── */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tbl th {
+  background: #f0f4fb; padding: 8px 10px;
+  text-align: left; font-weight: 600;
+  color: var(--gray); font-size: 11px;
+  border-bottom: 1.5px solid var(--border);
+  white-space: nowrap;
+}
+.tbl td {
+  padding: 9px 10px; border-bottom: 1px solid var(--border-light);
+  vertical-align: top; line-height: 1.55;
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl td.k {
+  font-weight: 600; color: var(--blue);
+  width: 32%; white-space: nowrap;
+}
+.tbl td.k2 { font-weight: 600; color: var(--navy); width: 26%; }
+.tbl .ok { color: var(--green); font-weight: 700; }
+.tbl .no { color: var(--accent); font-weight: 700; }
+.tbl small { font-size: 11px; color: var(--lgray); display: block; margin-top: 2px; }
+
+/* ── ALERT ─────────────────────────── */
+.al {
+  border-radius: 9px; padding: 12px 14px;
+  font-size: 12px; line-height: 1.6; margin-bottom: 11px;
+}
+.al.red   { background: #fff1f1; border-left: 4px solid var(--accent); color: #7a1515; }
+.al.blue  { background: #eff5ff; border-left: 4px solid var(--sky);    color: #1a365a; }
+.al.gold  { background: #fff8e8; border-left: 4px solid var(--gold);   color: #5a3a00; }
+.al.green { background: #efffee; border-left: 4px solid var(--green);  color: #0a3a1a; }
+.al strong { display: block; font-weight: 700; margin-bottom: 3px; font-size: 12px; }
+
+/* ── LIST ─────────────────────────── */
+.cklist { list-style: none; }
+.cklist li {
+  display: block;
+  padding: 8px 0 8px 16px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12px; line-height: 1.65;
+  position: relative;
+}
+.cklist li:last-child { border-bottom: none; }
+.cklist li::before {
+  content: '';
+  position: absolute; left: 0; top: 14px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--sky);
+}
+
+/* ── STEP FLOW ─────────────────────── */
+.steps { display: flex; flex-direction: column; gap: 11px; }
+.step { display: flex; gap: 12px; align-items: flex-start; }
+.step-n {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--blue); color: #fff;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.step-b strong { font-size: 13px; display: block; margin-bottom: 2px; }
+.step-b p { font-size: 12px; color: var(--gray); line-height: 1.5; }
+
+/* ── PENALTY FLOW ─────────────────── */
+.pflow { display: flex; flex-direction: column; gap: 7px; }
+.pitem {
+  display: flex; gap: 11px; align-items: flex-start;
+  background: var(--white); border-radius: 10px;
+  padding: 12px 13px; border: 1px solid var(--border);
+}
+.pbadge {
+  min-width: 46px; padding: 4px 6px; border-radius: 6px;
+  font-size: 9px; font-weight: 700; text-align: center;
+  line-height: 1.4; flex-shrink: 0;
+}
+.pbadge.p1 { background: #fff3e0; color: #bf6000; }
+.pbadge.p2 { background: #fce4ec; color: #b71c1c; }
+.pbadge.p3 { background: #7a0000; color: #fff; }
+.pbadge.pb { background: #e8edf8; color: var(--navy); }
+.ptxt strong { font-size: 12px; font-weight: 700; display: block; margin-bottom: 2px; }
+.ptxt span   { font-size: 11px; color: var(--gray); line-height: 1.5; }
+.parrow { text-align: center; color: var(--accent); font-size: 16px; margin: -3px 0; }
+
+/* ── UNI LIST ─────────────────────── */
+.usec { margin-bottom: 13px; }
+.usec:last-child { margin-bottom: 0; }
+.usec h4 {
+  font-size: 11px; font-weight: 700; color: var(--blue);
+  padding: 5px 10px; background: #eff5ff; border-radius: 6px;
+  margin-bottom: 7px; display: block; line-height: 1.5;
+  white-space: nowrap; overflow-x: auto;
+}
+.usec h4 span {
+  font-weight: 500; color: var(--gray); margin-left: 6px;
+  font-size: 10px;
+}
+.utags { display: flex; flex-wrap: wrap; gap: 5px; }
+.utag {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 9px;
+  font-size: 11px; color: var(--navy); font-weight: 500;
+}
+
+/* ── CALC ─────────────────────────── */
+.cf { margin-bottom: 12px; }
+.cf label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+.cf select {
+  width: 100%; padding: 9px 11px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: inherit; font-size: 13px; color: var(--navy);
+  background: var(--white); outline: none; transition: border-color .2s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7a99' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 11px center;
+  padding-right: 30px;
+}
+.cf select:focus { border-color: var(--sky); }
+.cbtn {
+  width: 100%; padding: 12px;
+  background: linear-gradient(135deg, var(--blue), #2e86de);
+  color: #fff; border: none; border-radius: 10px;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; margin-top: 2px; transition: opacity .2s;
+}
+.cbtn:hover { opacity: .9; }
+.cres { margin-top: 14px; display: none; }
+.cres.on { display: block; }
+.cres-box {
+  background: linear-gradient(140deg, #0a1d38, #1a4fa0);
+  color: #fff; border-radius: 13px; padding: 18px 16px; text-align: center;
+}
+.cres-box .rl { font-size: 11px; opacity: .65; margin-bottom: 4px; }
+.cres-box .rv { font-size: 36px; font-weight: 700; font-family: 'Noto Serif KR', serif; line-height: 1.1; }
+.cres-box .rs { font-size: 11px; opacity: .6; margin-top: 5px; }
+.cdet {
+  background: var(--white); border-radius: 9px;
+  padding: 13px 14px; margin-top: 9px;
+  border: 1px solid var(--border);
+}
+.cdet-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; padding: 5px 0; border-bottom: 1px dashed var(--border-light);
+}
+.cdet-row:last-child { border-bottom: none; }
+.cdet-row .ck { color: var(--gray); }
+.cdet-row .cv { font-weight: 600; }
+.cdet-row.total {
+  border-top: 2px solid var(--border); border-bottom: none;
+  padding-top: 9px; margin-top: 4px;
+}
+.cdet-row.total .ck { font-weight: 700; color: var(--navy); }
+.cdet-row.total .cv { font-weight: 700; color: var(--blue); font-size: 13px; }
+
+/* ── TABLE SECTION ──────────────────── */
+.tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 0; }
+.tbl-sticky { min-width: 360px; margin-bottom: 0; border-collapse: separate; border-spacing: 0; }
+/* 진료권 표 첫열 - sticky 고정 */
+.tbl-sticky .col-fix {
+  position: sticky; left: 0; z-index: 2;
+  background: var(--white);
+  min-width: 72px; max-width: 72px; width: 72px;
+  text-align: left !important; font-weight: 600;
+  border-right: 2px solid var(--border) !important;
+  white-space: nowrap;
+  box-shadow: 2px 0 4px rgba(13,34,64,.07);
+}
+.tbl-sticky thead .col-fix { background: #f0f4fb; z-index: 3; }
+.tbl-sticky .tbl-sum .col-fix { background: #f0f4fb; }
+/* 광역권 표 첫열 - sticky 고정 유지, 너비 넓게 + 줄바꿈 허용 */
+.tbl-gwang .col-fix {
+  position: sticky; left: 0; z-index: 2;
+  min-width: 100px; max-width: 100px; width: 100px;
+  white-space: normal; word-break: keep-all;
+  line-height: 1.4;
+  box-shadow: 2px 0 4px rgba(13,34,64,.07);
+}
+.tbl-region {
+  font-size: 12px; font-weight: 700; color: var(--blue);
+  background: #eff5ff; padding: 6px 10px; border-radius: 6px;
+  margin: 12px 0 6px;
+}
+.tbl-region:first-child { margin-top: 0; }
+.tbl-sub td {
+  font-size: 10px; color: var(--lgray);
+  background: #f8faff; padding: 4px 10px !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-style: italic;
+}
+.tbl td.total, .tbl th.total {
+  background: #eef4ff; font-weight: 700;
+  color: var(--blue); text-align: center;
+}
+.tbl-sum td {
+  background: #f0f4fb; font-weight: 600;
+  border-top: 1.5px solid var(--border) !important;
+}
+.tbl-sum td.total { background: #dbeeff; color: var(--blue); }
+.tbl-sticky td { text-align: center; padding: 8px 10px; }
+.tbl-sticky th { white-space: nowrap; }
+/* 지역 필터 버튼 */
+.rgn-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.rgn-btn {
+  padding: 6px 11px; border-radius: 20px; border: 1.5px solid var(--border);
+  background: var(--white); color: var(--gray);
+  font-family: inherit; font-size: 11px; font-weight: 500; cursor: pointer;
+  transition: all .18s; white-space: nowrap;
+}
+.rgn-btn.on { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 700; }
+.rgn-block { display: block; }
+.rgn-block.hidden { display: none; }
+
+/* ── UNI INFO ───────────────────────── */
+.uni-info {
+  font-size: 11px; color: var(--gray);
+  padding: 5px 10px; background: #f4f7fc;
+  border-radius: 6px; margin-bottom: 7px;
+  line-height: 1.5; white-space: nowrap;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.utag-btn { cursor: pointer; transition: background .15s, color .15s; }
+.utag-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* ── POPUP ──────────────────────────── */
+.univ-popup-bg {
+  display: none; position: fixed;
+  inset: 0; background: rgba(10,29,56,.55);
+  z-index: 999; align-items: center; justify-content: center;
+  padding: 24px 16px;
+}
+.univ-popup-bg.open { display: flex; }
+.univ-popup {
+  background: var(--white); border-radius: 16px;
+  width: 100%; max-width: 340px;
+  box-shadow: 0 8px 40px rgba(10,29,56,.3);
+  overflow: hidden;
+  animation: popIn .18s ease;
+}
+@keyframes popIn {
+  from { transform: scale(.92); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.univ-popup-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff; font-size: 15px; font-weight: 700;
+  font-family: 'Noto Serif KR', serif;
+}
+.univ-popup-close {
+  background: rgba(255,255,255,.2); border: none; color: #fff;
+  width: 26px; height: 26px; border-radius: 50%;
+  font-size: 12px; cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+#univPopupTable { margin: 0; }
+#univPopupTable th { font-size: 11px; }
+#univPopupTable td { font-size: 13px; }
+#univPopupTable tfoot td {
+  border-top: 2px solid var(--border);
+  background: #eef4ff;
+  font-size: 13px;
+}
+#univPopupTotal { text-align: center; }
+
+/* ── UTIL ─────────────────────────── */
+.hl  { color: var(--accent); font-weight: 700; }
+.hlb { color: var(--blue);   font-weight: 700; }
+.hlg { color: var(--green);  font-weight: 700; }
+.page-h { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700; margin-bottom: 3px; }
+.page-s { font-size: 11px; color: var(--lgray); margin-bottom: 14px; }
+.divider { height: 1px; background: var(--border-light); margin: 14px 0; }
+.pill {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 20px; margin-left: 4px;
+}
+.pill.blue { background: #dbeeff; color: var(--blue); }
+.pill.red  { background: #ffe0e0; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hd">
+  <div class="hd-row">
+    <span class="hd-badge">2027학년도</span>
+    <div>
+      <div class="hd-title">지역의사선발전형 안내</div>
+      <div class="hd-sub">Regional Physician Program · 법률 제21239호</div>
+    </div>
+  </div>
+  <div class="srch">
+    <span class="srch-ico">🔍</span>
+    <input type="text" id="sInput" placeholder="키워드 검색 (예: 의무복무, 학비, 반환금, 전공의…)">
+    <button class="srch-x" id="sX">✕</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs" id="tabBar">
+  <button class="tab on"  data-tab="overview">📋 개요</button>
+  <button class="tab"     data-tab="qualify">✅ 자격요건</button>
+  <button class="tab"     data-tab="tuition">💰 학비지원·반환</button>
+  <button class="tab"     data-tab="duty">🏥 조건부면허·복무</button>
+  <button class="tab"     data-tab="resident">🩺 전공의수련</button>
+  <button class="tab"     data-tab="change">🔄 복무지역변경</button>
+  <button class="tab"     data-tab="penalty">⚠️ 위반제재</button>
+  <button class="tab"     data-tab="support">🤝 지역의사지원</button>
+  <button class="tab"     data-tab="tables">📊 선발인원표</button>
+  <button class="tab"     data-tab="calc">🧮 기간계산기</button>
+</div>
+
+<div class="main">
+
+<!-- ── SEARCH RESULTS ── -->
+<div class="sr" id="srBox">
+  <div class="sr-count" id="srCount"></div>
+  <div id="srList"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ① 개요
+════════════════════════════════════════ -->
+<div class="sec on" id="tab-overview">
+  <p class="page-h">제도 개요</p>
+  <p class="page-s">지역의사선발전형의 핵심 내용을 한눈에 확인하세요</p>
+
+  <div class="grid2">
+    <div class="kcard c-blue">
+      <div class="lbl">2027학년도 선발 규모</div>
+      <div class="val">490명</div>
+      <div class="sub">2028~2031학년도 613명/년</div>
+    </div>
+    <div class="kcard c-red">
+      <div class="lbl">의무복무 기간</div>
+      <div class="val">10년</div>
+      <div class="sub">면허 취득 즉시 시작</div>
+    </div>
+    <div class="kcard c-gold">
+      <div class="lbl">대상 의과대학</div>
+      <div class="val">32개교</div>
+      <div class="sub">서울 제외 전국</div>
+    </div>
+    <div class="kcard c-sky">
+      <div class="lbl">시행</div>
+      <div class="val" style="font-size:14px;margin-top:2px;line-height:1.4">지역의사법<br>2026.2.24</div>
+    </div>
+  </div>
+
+  <div class="al red">
+    <strong>⚠️ 반드시 알아야 할 핵심 사항</strong>
+    본 전형으로 입학하면 의사 면허 취득 즉시 <span class="hl">최소 10년간</span> 정부가 지정한 의무복무지역 내 의료기관에서만 근무해야 합니다. 의무를 위반하면 <span class="hl">시정명령 → 면허 정지 → 면허 취소</span>의 단계적 제재가 부과됩니다.
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">📌 제도 목적 및 법적 근거</div>
+    <table class="tbl">
+      <tr><td class="k">제도 목적</td><td>지역 간 의료인력 불균형 해소 및 지역의료 질 향상 (법 제1조)</td></tr>
+      <tr><td class="k">법적 근거</td><td>「지역의사의 양성 및 지원 등에 관한 법률」 법률 제21239호</td></tr>
+      <tr><td class="k">시행일</td><td>2026년 2월 24일</td></tr>
+      <tr><td class="k">선발 대상</td><td>서울을 제외한 전국 32개 의과대학 (시행령 제2조제1항, 시행령 별표 1)</td></tr>
+      <tr><td class="k">선발 규모</td><td>2027학년도 490명 / 2028~2031학년도 매년 613명</td></tr>
+      <tr><td class="k">학비 지원</td><td>등록금·기숙사비·교재비·실습비 등 정규 교육과정 내 지원 (법 제5조)</td></tr>
+      <tr><td class="k">의무복무</td><td>졸업 후 의사 면허 취득 시 10년간 지정 지역에서 근무 의무 (법 제7조)</td></tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">✔️ 학생·학부모 반드시 확인해야 할 5가지 <span class="tag red">필독</span></div>
+    <ul class="cklist">
+      <li>나의 의무복무지역이 어디인지 입학 전형 공고에서 확인하였습니까?</li>
+      <li>졸업 후 <span class="hl">10년간</span> 해당 지역에서만 근무해야 한다는 것을 이해하고 있습니까?</li>
+      <li>의무복무를 이행하지 않으면 받은 학비 <span class="hl">전액과 이자를 반환</span>해야 한다는 것을 알고 있습니까?</li>
+      <li>의무복무 불이행 시 <span class="hl">의사 면허가 정지·취소</span>될 수 있다는 것을 알고 있습니까?</li>
+      <li>전공의 수련기간은 <span class="hl">원칙적으로 의무복무 기간에 불산입</span>되며, 의무복무지역 내 수련 시에만 전부 또는 일부 인정됩니다.</li>
+    </ul>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🔄 전체 흐름</div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div class="step-b"><strong>선발</strong><p>중·고교 소재지 및 실거주 요건 충족자를 지역별 의과대학에서 선발 (서울 제외 32개교)</p></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-b"><strong>교육 및 학비 지원</strong><p>국가·지자체가 등록금·교재비·실습비·기숙사비 등 정규 교육과정 학비 전액 지원</p></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-b"><strong>조건부 면허 취득</strong><p>의사 국가시험 합격 즉시 10년 의무복무가 법적 조건으로 붙은 조건부 면허 발급 (반환금 납부 여부 무관)</p></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-b"><strong>의무복무 이행 (10년)</strong><p>지정 의무복무지역 내 공공·필수 의료기관에서 10년 근무. 전공의 수련기간은 조건에 따라 일부 산입 가능</p></div></div>
+      <div class="step"><div class="step-n">5</div><div class="step-b"><strong>일반 면허 전환 및 우대</strong><p>10년 의무복무 완료 후 조건 해제 → 일반 의사 면허 전환. 공공기관 우선 채용·의료취약지 개원 지원</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ② 자격요건
+════════════════════════════════════════ -->
+<div class="sec" id="tab-qualify">
+  <p class="page-h">선발 자격 요건</p>
+  <p class="page-s">중·고교 소재지 및 거주 요건을 꼼꼼히 확인하세요 (법 제4조, 시행령 제2조)</p>
+
+  <div class="al blue">
+    <strong>📍 핵심 원칙</strong>
+    중학교·고등학교 모두 해당 지역에서 <span class="hlb">입학부터 졸업까지 전 교육과정 이수</span>하고, 재학기간 중 해당 학교 소재 지역에 <span class="hlb">실제 거주</span>해야 합니다. <span class="hl">부모 거주지는 요건이 아닙니다.</span>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🏫 학교 소재지 및 거주 요건</div>
+    <table class="tbl">
+      <tr>
+        <td class="k">학교 소재지 요건</td>
+        <td>해당 의과대학 소재 지역 또는 인접지역(대통령령 지정)의 중학교 및 고등학교를 <strong>입학부터 졸업까지</strong> 전 교육과정 이수 후 졸업 (고등학교는 졸업예정자 포함)</td>
+      </tr>
+      <tr>
+        <td class="k">거주 요건</td>
+        <td>
+          재학기간 중 해당 학교 소재 지역에 <strong>실제 거주</strong> 필수<br>
+          <small>※ 재학기간 중 일부라도 해당 지역 외로 주소 이전하면 자격요건 미충족 가능</small>
+          <small>※ 기숙사 거주 등 거주요건 해당 여부는 개별 대학 모집 요강 확인 필요</small>
+          <small>※ 부모 거주지는 지원요건에 해당하지 않음</small>
+        </td>
+      </tr>
+      <tr>
+        <td class="k">선발 비율</td>
+        <td>
+          위 요건 충족자로 <strong>100%</strong> 선발 (지역별 세부 비율 — 선발고시 제4조 및 별표 참조)<br>
+          <small>※ 산정 방식: (당해연도 입학정원 − 2024학년도 입학정원) ÷ 당해연도 입학정원 × 100</small>
+        </td>
+      </tr>
+      <tr>
+        <td class="k">경기·인천 특례</td>
+        <td>경기·인천 소재 의과대학은 <strong>광역권 모집 없음</strong><br>→ 중학교와 고등학교 모두 <strong>동일 진료권 내</strong>에서 이수 및 거주한 경우에만 지원 가능</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">📊 진료권 선발 vs. 광역권 선발 구분</div>
+    <div class="al blue" style="margin-bottom:10px">
+      <strong>📌 전제 조건</strong>
+      아래 표는 <strong>의과대학 소재지 기준 중학교 소재지 및 거주 요건을 충족한 경우</strong>를 전제로, 고등학교 이수 경로에 따른 진료권 선발 및 광역권 선발 지원 가능 여부를 설명합니다.<br>
+      중학교 소재지 요건은 <strong>광역권 기준</strong>으로 적용됩니다 (시행령 제2조제3항 및 별표 2).
+    </div>
+    <div class="al gold" style="margin-bottom:10px">
+      <strong>용어 정의</strong>
+      <strong>진료권</strong>: 시·군·구의 묶음 단위 (보건복지부장관 지정, 시행령 별표2 제2호가목)<br>
+      <strong>광역권</strong>: 특별시·광역시·특별자치시·도·특별자치도의 묶음 단위 (시행령 별표2 제2호나목)
+    </div>
+    <table class="tbl">
+      <thead><tr><th>고등학교 이수 경로</th><th style="text-align:center">진료권 선발</th><th style="text-align:center">광역권 선발</th></tr></thead>
+      <tr>
+        <td>
+          동일 진료권 내 이수<br>
+          <small style="color:var(--accent);font-size:10px">※ 경기·인천은 중·고교 소재지 동일 진료권 내 이수</small>
+        </td>
+        <td style="text-align:center" class="ok">가능 ✓</td>
+        <td style="text-align:center" class="ok">가능 ✓</td>
+      </tr>
+      <tr>
+        <td>동일 진료권 내 다른 시·군·구로 전학 (진료권 내 이동)</td>
+        <td style="text-align:center" class="ok">가능 ✓</td>
+        <td style="text-align:center" class="ok">가능 ✓</td>
+      </tr>
+      <tr>
+        <td>동일 도(道) 내 다른 진료권으로 전학</td>
+        <td style="text-align:center" class="no">불가 ✗</td>
+        <td style="text-align:center" class="ok">가능 ✓</td>
+      </tr>
+      <tr>
+        <td>동일 광역권 내 다른 시·도(市道)로 전학</td>
+        <td style="text-align:center" class="no">불가 ✗</td>
+        <td style="text-align:center" class="ok">가능 ✓</td>
+      </tr>
+      <tr>
+        <td>다른 광역권으로 전학</td>
+        <td style="text-align:center" class="no">불가 ✗</td>
+        <td style="text-align:center" class="no">불가 ✗</td>
+      </tr>
+    </table>
+    <small style="display:block;margin-top:8px;font-size:11px;color:var(--lgray)">※ 진료권·광역권 동시 지원 가능 여부 및 일반전형과의 중복지원 여부는 개별 대학 모집 요강 확인 필요<br>※ 한국대학교육협의회 복수지원 금지 및 이중등록 금지 규정은 지역의사선발전형에도 동일하게 적용</small>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🏛️ 지역별 지원 가능 의과대학 및 2027학년도 선발인원</div>
+    <p style="font-size:11px;color:var(--lgray);margin-bottom:10px">대학명을 탭하면 대학별 진료권 선발인원을 확인할 수 있습니다.</p>
+
+    <div class="usec">
+      <h4>① 대전·충남 <span>진료권 72명 / 광역권 34명</span></h4>
+      <div class="uni-info">중학교: 대전·세종·충남·충북 &nbsp;|&nbsp; 진료권: 천안·공주·서산·논산·홍성</div>
+      <div class="utags">
+        <span class="utag utag-btn" data-univ="건양대" data-rows="천안권:1, 공주권:1, 서산권:1, 논산권:1, 홍성권:1" data-total="6">건양대</span>
+        <span class="utag utag-btn" data-univ="단국대" data-rows="천안권:3, 공주권:1, 서산권:3, 논산권:2, 홍성권:2" data-total="15">단국대</span>
+        <span class="utag utag-btn" data-univ="순천향대" data-rows="천안권:4, 공주권:1, 서산권:3, 논산권:2, 홍성권:2" data-total="18">순천향대</span>
+        <span class="utag utag-btn" data-univ="을지대" data-rows="천안권:1, 공주권:1, 서산권:1, 논산권:1, 홍성권:1" data-total="6">을지대</span>
+        <span class="utag utag-btn" data-univ="충남대" data-rows="천안권:6, 공주권:2, 서산권:5, 논산권:3, 홍성권:3" data-total="27">충남대</span>
+      </div>
+    </div>
+
+    <div class="usec">
+      <h4>② 충북 <span>진료권 46명 / 광역권 34명 (충남과 공동)</span></h4>
+      <div class="uni-info">중학교: 대전·세종·충남·충북 &nbsp;|&nbsp; 진료권: 청주·충주·제천</div>
+      <div class="utags">
+        <span class="utag utag-btn" data-univ="건국대(글로컬)" data-rows="청주권:3, 충주권:1, 제천권:1" data-total="7">건국대(글로컬)</span>
+        <span class="utag utag-btn" data-univ="충북대" data-rows="청주권:19, 충주권:6, 제천권:2" data-total="39">충북대</span>
+      </div>
+    </div>
+
+    <div class="usec">
+      <h4>③ 광주광역시·전남 <span>진료권 50명 / 광역권 26명</span></h4>
+      <div class="uni-info">중학교: 광주·전남·전북 &nbsp;|&nbsp; 진료권: 목포·여수·순천·나주·해남·영광</div>
+      <div class="utags">
+        <span class="utag utag-btn" data-univ="전남대" data-rows="목포권:6, 여수권:2, 순천권:7, 나주권:3, 해남권:2, 영광권:2" data-total="31">전남대</span>
+        <span class="utag utag-btn" data-univ="조선대" data-rows="목포권:4, 여수권:1, 순천권:4, 나주권:2, 해남권:1, 영광권:1" data-total="19">조선대</span>
+      </div>
+    </div>
+
+    <div class="usec">
+      <h4>④ 전북 <span>진료권 38명 / 광역권 26명 (광주·전남과 공동)</span></h4>
+      <div class="uni-info">중학교: 광주·전남·전북 &nbsp;|&nbsp; 진료권: 전주·군산·익산·정읍·남원</div>
+      <div class="utags">
+        <span class="utag utag-btn" data-univ="원광대" data-rows="전주권:7, 군산권:1, 익산권:1, 정읍권:2, 남원권:1" data-total="17">원광대</span>
+        <span class="utag utag-btn" data-univ="전북대" data-rows="전주권:9, 군산권:1, 익산권:1, 정읍권:2, 남원권:2" data-total="21">전북대</span>
+      </div>
+    </div>
+
+    <div class="usec">
+      <h4>⑤ 대구·경북 <span>진료권 72명 / 광역권 20명</span></h4>
+      <div class="uni-info">중학교: 대구·경북 &nbsp;|&nbsp; 진료권: 포항·경주·안동·구미·영주·상주</div>
+      <div class="utags">
+        <span class="utag utag-btn" data-univ="경북대" data-rows="포항권:4, 경주권:5, 안동권:2, 구미권:5, 영주권:1, 상주권:1" data-total="26">경북대</span>
+        <span class="utag utag-btn" data-univ="계명대" data-rows="포항권:2, 경주권:3, 안동권:1, 구미권:3, 영주권:1, 상주권:1" data-total="15">계명대</span>
+        <span class="utag utag-btn" data-univ="대구가톨릭대" data-rows="포항권:2, 경주권:2, 안동권:1, 구미권:2, 영주권:1, 상주권:1" data-total="13">대구가톨릭대</span>
+        <span class="utag utag-btn" data-univ="동국대(경주)" data-rows="포항권:1, 경주권:1, 안동권:1, 구미권:1, 영주권:1, 상주권:0" data-total="5">동국대(경주)</span>
+        <span class="utag utag-btn" data-univ="영남대" data-rows="포항권:2, 경주권:2, 안동권:1, 구미권:2, 영주권:1, 상주권:1" data-total="13">영남대</span>
+      </div>
+    </div>
+
+    <div class="usec">
+      <h4>⑥ 부산·울산·경남 <span>진료권 97명 / 광역권 26명</span></h4>
+      <div class="uni-info">중학교: 부산·울산·경남 &nbsp;|&nbsp; 진료권: 창원·진주·통영·김해·거창</div>
+      <div class="utags">
+        <span class="utag utag-btn" data-univ="경상국립대" data-rows="창원권:5, 진주권:3, 통영권:2, 김해권:5, 거창권:1" data-total="22">경상국립대</span>
+        <span class="utag utag-btn" data-univ="고신대" data-rows="창원권:1, 진주권:1, 통영권:1, 김해권:1, 거창권:1" data-total="7">고신대</span>
+        <span class="utag utag-btn" data-univ="동아대" data-rows="창원권:4, 진주권:2, 통영권:1, 김해권:4, 거창권:1" data-total="17">동아대</span>
+        <span class="utag utag-btn" data-univ="부산대" data-rows="창원권:7, 진주권:4, 통영권:3, 김해권:7, 거창권:1" data-total="31">부산대</span>
+        <span class="utag utag-btn" data-univ="울산대" data-rows="창원권:1, 진주권:1, 통영권:1, 김해권:1, 거창권:1" data-total="5">울산대</span>
+        <span class="utag utag-btn" data-univ="인제대" data-rows="창원권:4, 진주권:2, 통영권:1, 김해권:3, 거창권:1" data-total="15">인제대</span>
+      </div>
+    </div>
+
+    <div class="usec">
+      <h4>⑦ 강원 <span>진료권 63명 / 광역권 16명</span></h4>
+      <div class="uni-info">중학교: 강원 &nbsp;|&nbsp; 진료권: 춘천·원주·영월·강릉·동해·속초</div>
+      <div class="utags">
+        <span class="utag utag-btn" data-univ="가톨릭관동대" data-rows="춘천권:1, 원주권:1, 영월권:1, 강릉권:1, 동해권:1, 속초권:1" data-total="6">가톨릭관동대</span>
+        <span class="utag utag-btn" data-univ="강원대" data-rows="춘천권:8, 원주권:7, 영월권:2, 강릉권:4, 동해권:3, 속초권:3" data-total="39">강원대</span>
+        <span class="utag utag-btn" data-univ="연세대(원주)" data-rows="춘천권:2, 원주권:2, 영월권:1, 강릉권:1, 동해권:1, 속초권:1" data-total="11">연세대(원주)</span>
+        <span class="utag utag-btn" data-univ="한림대" data-rows="춘천권:1, 원주권:1, 영월권:1, 강릉권:1, 동해권:1, 속초권:1" data-total="7">한림대</span>
+      </div>
+    </div>
+
+    <div class="usec">
+      <h4>⑧ 제주 <span>진료권 19명 / 광역권 9명 (합계 28명)</span></h4>
+      <div class="uni-info">중학교: 제주 &nbsp;|&nbsp; 진료권: 제주(11명)·서귀포(8명)</div>
+      <div class="utags">
+        <span class="utag utag-btn" data-univ="제주대" data-rows="제주권:11, 서귀포권:8" data-total="28">제주대</span>
+      </div>
+    </div>
+
+    <div class="usec">
+      <h4>⑨ 경기·인천 <span>진료권만 24명 (광역권 미선발)</span></h4>
+      <div class="al red" style="font-size:11px;margin-bottom:7px">⚠️ 경기·인천은 광역권 모집 없음 — 중·고교 모두 동일 진료권에서 이수·거주한 경우만 지원 가능</div>
+      <div class="uni-info">진료권: 의정부·남양주·이천·포천·인천서북·인천중부</div>
+      <div class="utags">
+        <span class="utag utag-btn" data-univ="가천대" data-rows="의정부권:1, 남양주권:2, 이천권:1, 포천권:1, 인천서북권:1, 인천중부권:1" data-total="7">가천대</span>
+        <span class="utag utag-btn" data-univ="성균관대(수원)" data-rows="의정부권:1, 남양주권:1, 이천권:0, 포천권:1, 인천서북권:0, 인천중부권:0" data-total="3">성균관대(수원)</span>
+        <span class="utag utag-btn" data-univ="아주대" data-rows="의정부권:1, 남양주권:1, 이천권:1, 포천권:1, 인천서북권:1, 인천중부권:1" data-total="6">아주대</span>
+        <span class="utag utag-btn" data-univ="인하대" data-rows="의정부권:1, 남양주권:1, 이천권:1, 포천권:1, 인천서북권:1, 인천중부권:1" data-total="6">인하대</span>
+        <span class="utag utag-btn" data-univ="차의과학대" data-rows="의정부권:0, 남양주권:1, 이천권:0, 포천권:1, 인천서북권:0, 인천중부권:0" data-total="2">차의과학대</span>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;padding:10px 12px;background:#f0f4fb;border-radius:8px;font-size:12px;font-weight:700;text-align:center;color:var(--blue)">
+      2027학년도 총 선발인원 합계: 490명 (진료권 359명 + 광역권 131명)
+    </div>
+  </div>
+</div>
+
+<!-- 대학 팝업 -->
+<div id="univPopup" class="univ-popup-bg" onclick="closeUnivPopup(event)">
+  <div class="univ-popup">
+    <div class="univ-popup-hd">
+      <span id="univPopupTitle"></span>
+      <button class="univ-popup-close" onclick="closeUnivPopup()">✕</button>
+    </div>
+    <table class="tbl" id="univPopupTable">
+      <thead><tr><th>진료권</th><th>선발인원</th></tr></thead>
+      <tbody id="univPopupBody"></tbody>
+      <tfoot><tr><td style="font-weight:700">합계</td><td id="univPopupTotal" style="font-weight:700;color:var(--blue);text-align:center"></td></tr></tfoot>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ③ 학비지원·반환
+════════════════════════════════════════ -->
+<div class="sec" id="tab-tuition">
+  <p class="page-h">학비 지원 및 반환</p>
+  <p class="page-s">지원 항목, 중단 사유, 반환금 조건을 확인하세요 (법 제5·6조)</p>
+
+  <div class="ib">
+    <div class="ib-h">💳 학비 지원 범위 <span class="tag green">혜택</span></div>
+    <table class="tbl">
+      <thead><tr><th>지원 항목</th><th>세부 내용</th></tr></thead>
+      <tr><td class="k2">등록금 (수업료 포함)</td><td>「고등교육법」 제11조에 따른 등록금</td></tr>
+      <tr><td class="k2">교재비</td><td>교육과정 이수에 필요한 교재 구입 비용</td></tr>
+      <tr><td class="k2">실습비</td><td>임상 실습 등 교육과정 내 실습 비용</td></tr>
+      <tr><td class="k2">주거비 (기숙사비 포함)</td><td>기숙사비를 포함한 주거 관련 비용</td></tr>
+      <tr><td class="k2">기타 필수 비용</td><td>보건복지부장관이 정하여 고시하는 비용 (매년 1월 각 대학에 통지 및 복지부 누리집 게재)</td></tr>
+    </table>
+    <div class="al blue" style="margin-top:10px">
+      ※ 「한국장학재단 설립 등에 관한 법률」 제50조의5 근거, <strong>다른 학자금 지원과 중복 수령 불가</strong>
+    </div>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🔄 학비 지급 절차 <span class="tag">지원고시 제4조</span></div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div class="step-b"><strong>학생이 대학에 입학·휴복학 등 등록</strong><p>지원 중단 학기는 개별 등록금 납부</p></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-b"><strong>대학이 시·도지사에게 학비 지원 신청</strong><p>1학기: 2월 14일까지 / 2학기: 8월 14일까지</p></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-b"><strong>시·도지사가 대학에 학비 총액 지급</strong><p>신청 내용 검토 후 지급</p></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-b"><strong>대학이 등록금 등 대납 후 잔액 학생에게 지급</strong><p>지체 없이 지급</p></div></div>
+    </div>
+    <div class="al blue" style="margin-top:12px">
+      ※ 학비 등 산정 기준은 보건복지부장관이 학년별로 산정하여 매년 1월에 각 대학에 통지<br>
+      ※ 학비 지원 신청 전 대학은 학생에게 학비 납부를 요청하거나 미납을 이유로 제적 등 불이익 조치를 할 수 없음
+    </div>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🚫 학비 지원 중단 사유 및 재개 <span class="tag">법 제6조제1항</span></div>
+    <table class="tbl">
+      <thead><tr><th>중단 사유</th><th>중단 기간</th><th>지원 재개 시점</th></tr></thead>
+      <tr>
+        <td class="k2">❶ 휴학</td>
+        <td>학기 시작 전 휴학: 휴학 학기 ~ 복학 이전 학기<br>학기 시작 후 휴학: 다음 학기 ~ 복학 학기</td>
+        <td>학기 시작 전: 복학 학기부터<br>학기 시작 후: 복학 다음 학기부터</td>
+      </tr>
+      <tr><td class="k2">❷ 유급(留級)</td><td>유급이 확정된 재이수 학기</td><td>재이수 만료 후 다음 학기부터</td></tr>
+      <tr><td class="k2">❸ 정학 등 징계</td><td>징계 기간 동안</td><td>징계 종료 후 학업 재개 학기부터</td></tr>
+      <tr><td class="k2">❹ 전과(轉科)</td><td>전과 확정일 ~ 졸업일 (제적·자퇴 시 그 날)</td><td>해당 없음 (반환금 발생 대상)</td></tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">💸 반환금 발생 사유 <span class="tag red">주의</span></div>
+    <div class="al red">
+      <strong>반환금 = 지원받은 학비 전액 + 법정이자</strong>
+      법정이자: 지원받은 학비 × 민법 제379조 법정이율(연 5%) × 학비 지급일부터 사유 발생일까지 기간<br>
+      미납 시 국세 강제징수 절차가 진행됩니다 (법 제6조제6항).
+    </div>
+    <table class="tbl">
+      <thead><tr><th>사유</th><th>세부 내용</th><th>이자 기산일</th></tr></thead>
+      <tr>
+        <td class="k2">❶ 퇴학·제적·자퇴</td>
+        <td>재학 중 어떠한 사유로든 학적이 말소된 경우</td>
+        <td>해당 사유 발생일 (학적 말소 확정일)</td>
+      </tr>
+      <tr>
+        <td class="k2">❷ 국가시험 3년 내 미합격</td>
+        <td>졸업 후 3년 이내 의사 국가시험에 합격하지 않은 경우<br><small>※ 3년 이후 합격 시 반환금 환급 및 의무복무 규정 적용</small></td>
+        <td>졸업 후 3년 경과일</td>
+      </tr>
+      <tr>
+        <td class="k2">❸ 의무복무 중 면허 취소</td>
+        <td>법 제7조에 따른 의무복무 기간 중 의사 면허가 취소된 경우</td>
+        <td>면허 취소일</td>
+      </tr>
+      <tr>
+        <td class="k2">❹ 의무복무 불이행</td>
+        <td>의무복무를 이행하지 않은 경우 (시정명령 미이행으로 면허정지·취소된 경우 포함)</td>
+        <td>시정명령 있는 경우: 불이행 사실 확정일<br>시정명령 없는 경우: 불이행 종료일 또는 객관적 확정일</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🟢 반환금 면제·감면 사유 <span class="tag">법 제6조제4·5항</span></div>
+    <table class="tbl">
+      <thead><tr><th>유형</th><th>구체적 사유</th></tr></thead>
+      <tr>
+        <td class="k2">전부 면제</td>
+        <td>
+          • 사망한 경우<br>
+          • 「장애인복지법」에 따라 장애의 정도가 심한 장애인으로 등록된 경우<br>
+          • 질병 등 본인에게 책임 없는 부득이한 사유로 보건복지부장관이 인정하는 경우
+        </td>
+      </tr>
+      <tr>
+        <td class="k2">이행 비율 비례 감면</td>
+        <td>
+          의무복무 중 면허 취소된 경우 (법 제6조제2항제3호)<br>
+          <strong>감면액 = 반환금 × (의무복무 이행 개월수 ÷ 120)</strong><br>
+          <small>※ 예: 5년(60개월) 의무복무 이행 후 면허 취소 시 → 반환금의 50% 감면</small>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">📅 반환금 납부기한 및 분할납부 <span class="tag">시행령 제7조</span></div>
+    <table class="tbl">
+      <thead><tr><th>반환금 규모</th><th>납부기한</th></tr></thead>
+      <tr><td class="k2">5천만 원 이하</td><td>고지일로부터 <strong>1년 이내</strong></td></tr>
+      <tr><td class="k2">5천만 원 초과 ~ 1억 원 이하</td><td>고지일로부터 <strong>3년 이내</strong></td></tr>
+      <tr><td class="k2">1억 원 초과</td><td>고지일로부터 <strong>5년 이내</strong></td></tr>
+    </table>
+    <div class="al gold" style="margin-top:10px">
+      <strong>분할납부 신청 가능 사유 (3년 범위 내)</strong>
+      재난 등으로 재산에 심한 손실을 입은 경우 / 본인 또는 동거 가족이 질병·중상해로 6개월 이상 치료 필요한 경우 / 그 밖에 보건복지부장관이 납부 곤란하다고 인정하는 경우
+    </div>
+    <div class="al blue" style="margin-top:0">
+      고지서 수령일로부터 <strong>30일 이내</strong> 보건복지부장관에게 이의 신청 가능
+    </div>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">📄 반환금 고지서 기재사항 및 납부독촉 <span class="tag">지원고시 제7~10조</span></div>
+    <table class="tbl">
+      <tr>
+        <td class="k">고지서 기재 내용</td>
+        <td>
+          • 반환의무자 성명·주소<br>
+          • 반환금 발생 사유 및 반환 금액·산정 근거<br>
+          • 납부기한, 납부방법, 기한연장·분할납부 신청 방법<br>
+          • 감면 관련 사항, 미납 시 강제징수 예고<br>
+          • 이의신청 방법·기관·기한
+        </td>
+      </tr>
+      <tr>
+        <td class="k">이의신청</td>
+        <td>고지서 수령일로부터 <strong>30일 이내</strong> 보건복지부장관에게 이의 신청 가능</td>
+      </tr>
+      <tr>
+        <td class="k">납부독촉·강제징수</td>
+        <td>납부기한 경과 시 <strong>10일 이상 15일 이내</strong> 납부기한을 정해 독촉장 발부<br>독촉 후에도 미납 시 <strong>국세 강제징수 절차</strong> 진행</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="al gold">
+    <strong>💡 오해와 진실 — 학비 반환 시 일반 면허 취득 가능?</strong>
+    아닙니다. 반환금 납부 여부·합격 시점과 무관하게 의사 국가시험 합격 즉시 반드시 <strong>조건부 면허</strong>가 발급됩니다. 의무복무 이행 완료 후에만 일반 면허로 전환됩니다.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ④ 조건부 면허·의무복무
+════════════════════════════════════════ -->
+<div class="sec" id="tab-duty">
+  <p class="page-h">조건부 면허 &amp; 의무복무</p>
+  <p class="page-s">의무복무 기간·지역·기관 및 산입·불산입 규정 (법 제7조)</p>
+
+  <div class="al red">
+    <strong>🔒 조건부 면허란?</strong>
+    지역의사선발전형으로 입학한 학생이 의사 국가시험에 합격하면, <strong>10년의 의무복무 이행이 법적 조건으로 붙은 의사 면허</strong>가 부여됩니다. 의무를 이행하지 않으면 시정명령 → 면허 자격 정지 → 면허 취소의 단계적 제재를 받습니다. 10년 이행 완료 시 조건이 해제되어 일반 면허가 됩니다.
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">📋 의무복무 기본 사항</div>
+    <table class="tbl">
+      <tr><td class="k">의무복무 기간</td><td><span class="hl">10년</span> (의무복무지역에서 근무를 시작한 날부터 기산)</td></tr>
+      <tr><td class="k">의무복무지역</td><td>본인의 고등학교 소재지로서, 대학 지역의사선발전형 공고에 게시되어 본인이 지원한 전형에 해당하는 의무복무지역 (대학의 장이 반드시 선발과 동시에 공고)</td></tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🏥 의무복무기관 종류 <span class="tag">복무고시 제2조</span></div>
+    <ul class="cklist">
+      <li>「공공보건의료에 관한 법률」 제2조제4호에 따른 공공보건의료기관·공공전문진료센터·책임의료기관 중 <strong>병원·정신병원·종합병원·상급종합병원</strong>에 해당하는 기관</li>
+      <li>「지역보건법」 제2조제1호에 따른 <strong>지역보건의료기관</strong> (보건소, 보건의료원 등)</li>
+      <li>「응급의료에 관한 법률」 제2조제5호에 따른 <strong>응급의료기관</strong> (응급실 전담의사로 근무하는 경우에 한함)</li>
+      <li>그 밖에 지역 내 중증·필수의료 제공을 위해 보건복지부장관이 인정하는 기관</li>
+    </ul>
+    <div class="al gold" style="margin-top:10px">
+      ※ 보건복지부장관은 매년 의무복무기관 목록 작성·공표 (최초 공표 2029년 12월 예정)
+    </div>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">⏰ 의무복무 기간 산정 방법 <span class="tag">시행규칙 제2조</span></div>
+    <table class="tbl">
+      <tr><td class="k">기산 시점</td><td>의무복무지역에서 근무를 <strong>시작한 날</strong>부터 기산</td></tr>
+      <tr><td class="k">계산 방법</td><td>근무 시작일이 속하는 달부터 의무복무 종료일 전날이 속하는 달까지 실제 근무한 기간의 <strong>연월수(年月數)</strong>로 계산<br><small>※ 월간 근무일수가 15일 미만인 달은 산입 불가 (단, 연차유급휴가·공휴일 포함 시 15일 이상이면 산입)</small><br><small>※ 둘 이상의 의무복무기관 근무 시 각 기관 근무기간 합산, 동시 근무 기간은 중복 산입 불가</small></td></tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">❌ 의무복무 기간 제외(불산입) 사유 <span class="tag">법 제7조제4항</span></div>
+    <table class="tbl">
+      <thead><tr><th>사유</th><th>세부 내용</th></tr></thead>
+      <tr><td class="k2">❶ 병역의무 이행</td><td>「병역법」에 따라 징집·소집된 기간</td></tr>
+      <tr><td class="k2">❷ 전문의 수련 (원칙)</td><td>「의료법」 제77조에 따른 전문의 자격 취득을 위한 수련기간<br><small>※ 단, 아래 산입 규정(예외)에 해당하면 전부 또는 1/2 산입</small></td></tr>
+      <tr><td class="k2">❸ 시정명령 불이행</td><td>이 법에 따른 시정명령을 받고 이행하지 않은 기간</td></tr>
+      <tr><td class="k2">❹ 면허 정지·취소</td><td>이 법 또는 「의료법」에 따라 면허 자격 또는 효력이 정지되거나 면허가 취소된 기간</td></tr>
+      <tr>
+        <td class="k2">❺ 기타 (복지부령)</td>
+        <td>
+          • 입원·요양 등 직무 외 사유로 30일 이상 근무 불가한 경우<br>
+          • 육아·질병 등으로 관련 법령에 따라 휴직한 경우<br>
+          • 국내외 연구·교육기관에서 직무와 무관한 연구·연수를 하는 경우<br>
+          • 그 밖에 보건복지부장관이 인정하여 고시하는 경우
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">✅ 의무복무 기간 산입 사유</div>
+    <table class="tbl">
+      <thead><tr><th>사유</th><th>세부 내용</th></tr></thead>
+      <tr>
+        <td class="k2">전문의 수련 예외 (전부 산입)</td>
+        <td>
+          본인의 의무복무지역 소재 수련병원에서 아래 <strong>9개 과목</strong> 수련 시 수련기간 <span class="hlg">전부 산입</span><br>
+          내과·신경과·외과·신경외과·심장혈관흉부외과·산부인과·소아청소년과·응급의학과·가정의학과
+        </td>
+      </tr>
+      <tr>
+        <td class="k2">전문의 수련 예외 (1/2 산입)</td>
+        <td>본인의 의무복무지역 소재 수련병원에서 위 9개 외 나머지 전문과목 수련 시, 또는 인턴과정 이수 시 → 수련기간의 <span class="hlg">1/2 산입</span></td>
+      </tr>
+      <tr>
+        <td class="k2">출산 특례</td>
+        <td>여성 복무형 지역의사가 출산한 경우 <span class="hlg">3개월</span>을 의무복무 기간에 산입</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🗺️ 의과대학 소재지별 의무복무지역 대응표 <span class="tag">시행령 별표 1·2</span></div>
+    <div class="al blue" style="margin-bottom:10px;font-size:11px">
+      • 진료권 선발 학생: 해당 진료권에서 근무<br>
+      • 광역권 선발 학생: 해당 도 지역 진료권 중에서 선택하여 근무 (A진료권→B진료권 변경 시 자료제출 필요)
+    </div>
+    <table class="tbl">
+      <thead><tr><th>선발 의과대학</th><th>진료권</th><th>광역권</th></tr></thead>
+      <tr>
+        <td class="k2">건양대·단국대·순천향대·을지대·충남대</td>
+        <td>천안권, 공주권, 서산권, 논산권, 홍성권</td>
+        <td>충청남도</td>
+      </tr>
+      <tr>
+        <td class="k2">건국대(글로컬)·충북대</td>
+        <td>청주권, 충주권, 제천권</td>
+        <td>충청북도</td>
+      </tr>
+      <tr>
+        <td class="k2">전남대·조선대</td>
+        <td>목포권, 여수권, 순천권, 나주권, 해남권, 영광권</td>
+        <td>전라남도</td>
+      </tr>
+      <tr>
+        <td class="k2">원광대·전북대</td>
+        <td>전주권, 군산권, 익산권, 정읍권, 남원권</td>
+        <td>전북특별자치도</td>
+      </tr>
+      <tr>
+        <td class="k2">경북대·계명대·대구가톨릭대·동국대(경주)·영남대</td>
+        <td>포항권, 경주권, 안동권, 구미권, 영주권, 상주권</td>
+        <td>경상북도</td>
+      </tr>
+      <tr>
+        <td class="k2">경상국립대·고신대·동아대·부산대·울산대·인제대</td>
+        <td>창원권, 진주권, 통영권, 김해권, 거창권</td>
+        <td>경상남도</td>
+      </tr>
+      <tr>
+        <td class="k2">가톨릭관동대·강원대·연세대(원주)·한림대</td>
+        <td>춘천권, 원주권, 영월권, 강릉권, 동해권, 속초권</td>
+        <td>강원특별자치도</td>
+      </tr>
+      <tr>
+        <td class="k2">제주대</td>
+        <td>제주권, 서귀포권</td>
+        <td>제주도</td>
+      </tr>
+      <tr>
+        <td class="k2">가천대·성균관대(수원)·아주대·인하대·차의과학대</td>
+        <td>의정부권, 남양주권, 이천권, 포천권, 인천서북권, 인천중부권</td>
+        <td style="color:var(--lgray)">(광역권 없음)</td>
+      </tr>
+    </table>
+  </div>
+    <table class="tbl">
+      <tr>
+        <td class="k">겸직 금지</td>
+        <td>의무복무 완료 전까지 의무복무지역 외 의료기관 또는 의무복무기관 목록에 포함되지 않은 의료기관에서 근무 불가<br><small>※ 단, 전공의 수련을 위해 근무하는 경우는 예외</small></td>
+      </tr>
+      <tr>
+        <td class="k">자료 제출 요청</td>
+        <td>관할 시·도지사는 지역의사가 근무하는 의료기관의 장에게 <strong>매년</strong> 복무기간·복무상황 확인 자료 제출 요청 가능. 의료기관의 장은 요청받은 날부터 <strong>15일 이내</strong> 복무 상황 보고서 제출 의무</td>
+      </tr>
+      <tr>
+        <td class="k">복무 상황 보고</td>
+        <td>
+          복무형 지역의사는 다음의 경우 관할 시·도지사 및 보건복지부장관에게 <strong>15일 이내</strong> 보고서 제출<br>
+          • 의무복무를 시작한 경우<br>
+          • 의무복무 기간 제외사유가 발생하거나 소멸한 경우<br>
+          • 의무복무지역에서 의무복무기관이 변경된 경우 (이직한 경우)
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ⑤ 전공의 수련
+════════════════════════════════════════ -->
+<div class="sec" id="tab-resident">
+  <p class="page-h">전공의 수련</p>
+  <p class="page-s">수련기간과 의무복무 기간 산입 관계를 확인하세요 (법 제8조, 복무고시 제4·7조)</p>
+
+  <div class="al red">
+    <strong>⚡ 핵심 원칙</strong>
+    전문의 수련기간은 <strong>원칙적으로 의무복무 기간에 불산입</strong>됩니다. 의무복무지역 내에서 수련하는 경우에만 예외적으로 전부 또는 1/2이 산입됩니다. 의무복무지역 외에서 수련하면 수련기간 전체가 불산입되어 전문의 취득 후 별도로 10년을 의무복무해야 합니다.
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">📊 수련 조건별 복무기간 산입 상세</div>
+    <table class="tbl">
+      <thead><tr><th>수련 조건</th><th>해당 전문과목</th><th>복무기간 산입</th></tr></thead>
+      <tr>
+        <td>의무복무지역 내 수련<br><small>(별도 지정 포함)</small></td>
+        <td><strong>전부 산입 9개 과목:</strong> 내과·신경과·외과·신경외과·심장혈관흉부외과·산부인과·소아청소년과·응급의학과·가정의학과</td>
+        <td class="ok">수련기간 전부 산입</td>
+      </tr>
+      <tr>
+        <td>의무복무지역 내 수련</td>
+        <td>위 9개 과목 외 나머지 전문과목 및 인턴과정</td>
+        <td style="color:var(--sky);font-weight:700">수련기간의 1/2 산입</td>
+      </tr>
+      <tr>
+        <td>의무복무지역 외 수련</td>
+        <td>모든 전문과목, 인턴·레지던트 과정 전체</td>
+        <td class="no">원칙 적용 (산입 불가)</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">💡 실질 의무복무 기간 계산 예시</div>
+    <ul class="cklist">
+      <li>지역 내 <strong>가정의학과 3년 수련</strong> (전부 산입) → 잔여 의무복무 <span class="hlg">7년</span></li>
+      <li>지역 내 <strong>응급의학과 4년 수련</strong> (인턴 1년 포함, 전부 또는 일부 산입) → 잔여 의무복무 <span class="hlg">약 5.5년</span></li>
+      <li>지역 내 <strong>정형외과 4년 수련</strong> (9개 과목 외, 1/2 산입) → 잔여 의무복무 <span class="hlg">8년</span></li>
+      <li>지역 <strong>외</strong>에서 전문의 취득 후 → 잔여 의무복무 <span class="hl">10년 그대로</span></li>
+    </ul>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🔀 수련 목적 의무복무지역 별도 지정 <span class="tag">복무고시 제7조</span></div>
+    <div class="al blue" style="margin-bottom:10px">
+      의무복무지역 내 9개 과목 수련이 불가능한 경우, 수련병원 소재지를 별도의 의무복무지역으로 지정받을 수 있습니다.
+    </div>
+    <table class="tbl">
+      <tr><td class="k">신청 가능 사유</td><td>① 9개 과목 수련병원이 본인의 의무복무지역에 없는 경우<br>② 수련병원 변경 사유(전문의수련규정 제13조 각 호)가 발생하여 해당 전문과목 수련병원이 본인 의무복무지역에 없는 경우</td></tr>
+      <tr><td class="k">신청 절차</td><td>의무복무지역 별도 지정 신청서(복무고시 별지 서식)를 <strong>보건복지부장관</strong>에게 제출 (필요 시 신청인 및 관계 전문가 의견 청취 가능)</td></tr>
+      <tr>
+        <td class="k">지정 고려 사항</td>
+        <td>
+          • 현 의무복무지역 또는 인접지역에 해당 전문과목 수련병원 존재 여부<br>
+          • 신청 수련병원의 소재 지역 및 수련 여건<br>
+          • 현 의무복무지역 내 의료 이용 및 의료자원 현황<br>
+          • 수련 종료 후 현 의무복무지역 복귀 이행 가능 여부
+        </td>
+      </tr>
+      <tr><td class="k">별도 지정의 효력</td><td>수련기간 종료 또는 수련과정 중단 시 별도 지정 효력 소멸 → 종전 의무복무지역으로 복귀</td></tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">📌 정책적 사유에 따른 별도 지정 <span class="tag gold">학생 신청 사항 아님</span></div>
+    <div class="al gold" style="margin-bottom:10px">
+      아래 두 유형은 복무형 지역의사 본인이 신청하는 것이 아니라, 의무복무를 이행할 수 있는 지역의 범위를 기존 의무복무지역(A)에서 별도 지정 지역까지 포함(A+B)으로 확대하는 제도입니다.
+    </div>
+    <table class="tbl">
+      <thead><tr><th>유형</th><th>내용</th></tr></thead>
+      <tr>
+        <td class="k2">의무복무기관 부재 시 별도 지정 (복무고시 제6조)</td>
+        <td>의무복무지역 내에 의무복무기관이 없는 경우, 보건복지부장관이 <strong>직권으로 지체 없이</strong> 의무복무지역을 별도 지정</td>
+      </tr>
+      <tr>
+        <td class="k2">의료인력 부족에 따른 별도 지정 (복무고시 제8조)</td>
+        <td>
+          ① 「재난 및 안전관리 기본법」상 심각 단계 위기경보 발령 등 국민보건에 중대한 위해가 발생하거나 발생할 우려가 있는 경우, 또는<br>
+          ② 지역 내 의료기관에서 필수의료 분야 의료인력이 현저히 부족한 경우<br>
+          → 시·도지사 또는 해당 의료기관의 장의 요청에 따라 <strong>필수의료정책심의위원회 심의</strong>를 거쳐 보건복지부장관이 지정 지역 및 기간을 정해 별도 지정
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🏥 수련 가능 전문과목 (총 26개) <span class="tag">복무고시 제4조</span></div>
+    <div class="al blue" style="margin-bottom:9px;font-size:11px">■ 파란 태그 = 전부 산입 9개 과목 (의무복무지역 내 수련 시)</div>
+    <div class="utags">
+      <span class="utag" style="background:#dbeeff;border-color:var(--blue);color:var(--blue);font-weight:700">내과</span>
+      <span class="utag" style="background:#dbeeff;border-color:var(--blue);color:var(--blue);font-weight:700">신경과</span>
+      <span class="utag" style="background:#dbeeff;border-color:var(--blue);color:var(--blue);font-weight:700">외과</span>
+      <span class="utag" style="background:#dbeeff;border-color:var(--blue);color:var(--blue);font-weight:700">신경외과</span>
+      <span class="utag" style="background:#dbeeff;border-color:var(--blue);color:var(--blue);font-weight:700">심장혈관흉부외과</span>
+      <span class="utag" style="background:#dbeeff;border-color:var(--blue);color:var(--blue);font-weight:700">산부인과</span>
+      <span class="utag" style="background:#dbeeff;border-color:var(--blue);color:var(--blue);font-weight:700">소아청소년과</span>
+      <span class="utag" style="background:#dbeeff;border-color:var(--blue);color:var(--blue);font-weight:700">응급의학과</span>
+      <span class="utag" style="background:#dbeeff;border-color:var(--blue);color:var(--blue);font-weight:700">가정의학과</span>
+      <span class="utag">정신건강의학과</span><span class="utag">정형외과</span><span class="utag">성형외과</span>
+      <span class="utag">마취통증의학과</span><span class="utag">안과</span><span class="utag">이비인후과</span>
+      <span class="utag">피부과</span><span class="utag">비뇨의학과</span><span class="utag">영상의학과</span>
+      <span class="utag">방사선종양학과</span><span class="utag">병리과</span><span class="utag">진단검사의학과</span>
+      <span class="utag">결핵과</span><span class="utag">재활의학과</span><span class="utag">예방의학과</span>
+      <span class="utag">핵의학과</span><span class="utag">직업환경의학과</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ⑥ 의무복무지역 변경
+════════════════════════════════════════ -->
+<div class="sec" id="tab-change">
+  <p class="page-h">의무복무지역 변경</p>
+  <p class="page-s">부득이한 사유가 있는 경우 보건복지부장관 승인 후 변경 가능 (법 제9조)</p>
+
+  <div class="al gold">
+    <strong>⚠️ 원칙: 변경 불가</strong>
+    의무복무지역은 원칙적으로 변경할 수 없으며, 아래 사유에 해당하는 경우에만 예외적으로 변경 신청이 가능합니다.
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">📋 변경 가능 사유</div>
+    <table class="tbl">
+      <thead><tr><th>구분</th><th>세부 내용</th></tr></thead>
+      <tr>
+        <td class="k2">의무복무기관 부재</td>
+        <td>
+          현재 근무 중인 의무복무기관이 아래 사유에 해당하며, 현재 의무복무지역에 의무복무할 수 있는 의료기관이 없는 경우<br>
+          • 지정 해제 등으로 의무복무기관 목록에서 제외된 경우<br>
+          • 「의료법」 제40조에 따라 폐업·휴업한 경우<br>
+          • 「의료법」 제64조에 따라 개설허가 취소, 폐쇄명령 또는 의료업 정지처분을 받은 경우<br>
+          • 그 밖에 이에 준하는 사유로 의무복무가 불가능하게 된 경우<br>
+          <small>※ 연중 사유 발생 시 차년도 의무복무기관 목록에 반영, 당해년도 12월 31일까지 의무복무기관으로 유효</small>
+        </td>
+      </tr>
+      <tr>
+        <td class="k2">본인·가족 중대 질병·상해</td>
+        <td>본인 또는 가족(민법 제779조에 따른 가족)에게 중대한 질병 또는 상해가 발생하여 현재 의무복무지역에서 치료 또는 돌봄이 현저히 곤란한 경우</td>
+      </tr>
+      <tr>
+        <td class="k2">기타 부득이한 사유</td>
+        <td>위 사유에 준하는 부득이한 사유로 현재 의무복무지역에서 의무복무가 불가능하거나 현저히 곤란한 경우로서 보건복지부장관이 인정하는 경우</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">📝 신청 절차</div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div class="step-b"><strong>신청 기한</strong><p>사유 발생일로부터 <span class="hl">15일 이내</span> 신청</p></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-b"><strong>신청 방법</strong><p>의무복무지역 변경 신청서 + 변경 사유 증빙서류를 관할 <strong>시·도지사</strong>에게 제출 (시·도지사가 보건복지부장관에게 제출)</p></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-b"><strong>심사 및 결정</strong><p>보건복지부장관이 ① 변경사유 타당성 및 불가피성, ② 현재 지역 및 변경 희망 지역의 의료인력 수급 영향 등을 종합 고려하여 승인 여부 결정</p></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-b"><strong>승인 후 즉시</strong><p>변경 승인 여부를 신청인과 관련 시·도지사에 통보. 승인 후 즉시 변경된 의무복무지역에서 복무 시작</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ⑦ 의무 위반 시 제재
+════════════════════════════════════════ -->
+<div class="sec" id="tab-penalty">
+  <p class="page-h">의무 위반 시 제재</p>
+  <p class="page-s">3단계 제재 절차와 과태료 기준 (법 제16·17·18조)</p>
+
+  <div class="ib">
+    <div class="ib-h">⚠️ 3단계 단계적 제재 절차 <span class="tag red">중요</span></div>
+    <div class="pflow">
+      <div class="pitem">
+        <div class="pbadge p1">1단계<br>시정명령</div>
+        <div class="ptxt">
+          <strong>서면 시정명령 발부 (이행기간 1~2개월)</strong>
+          <span>발동 요건: 의무복무 기간·지역 위반 (법 제7조제1항) / 무단 의무복무지역 변경 (법 제9조) / 겸직금지 위반 (법 제11조제1항) / 복무상황 보고 의무 위반 (법 제15조제3항) / 의료기관의 장이 자료제출을 무단 거부 (법 제15조제1항)</span>
+        </div>
+      </div>
+      <div class="parrow">▼</div>
+      <div class="pitem">
+        <div class="pbadge p2">2단계<br>면허 정지</div>
+        <div class="ptxt">
+          <strong>1년 이내 의사 면허 자격 정지 + 과태료 최대 1,000만 원</strong>
+          <span>발동 요건: 시정명령 수령 후 이행기간 내 미이행. ※ 면허 정지 기간은 의무복무 기간에서 제외됨</span>
+        </div>
+      </div>
+      <div class="parrow">▼</div>
+      <div class="pitem">
+        <div class="pbadge p3">3단계<br>면허 취소</div>
+        <div class="ptxt">
+          <strong>청문 절차 후 의사 면허 취소</strong>
+          <span>발동 요건: 면허 자격 정지를 3회 이상 받은 경우 / 법 제7조를 위반하여 의무복무를 이행하지 않은 경우 (지속적 불이행). ※ 취소 후 '의무복무 이행 조건부 재교부'만 가능</span>
+        </div>
+      </div>
+      <div class="pitem" style="background:#fff8f0;border-color:#f0d0b0">
+        <div class="pbadge pb">병행<br>학비반환</div>
+        <div class="ptxt">
+          <strong>학비 전액 + 법정이율(연 5%) 이자 반환 의무 발생</strong>
+          <span>의무복무 불이행이 확인된 경우 즉시 발생. 미납 시 국세 강제징수 절차 진행</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">💰 과태료 부과 기준 <span class="tag">법 제18조, 시행령 제12조 별표4</span></div>
+    <table class="tbl">
+      <thead><tr><th>대상</th><th>위반 행위</th><th>과태료</th></tr></thead>
+      <tr>
+        <td class="k2">복무형 지역의사</td>
+        <td>시정명령을 이행하지 않은 경우</td>
+        <td style="font-weight:700;color:var(--accent)">1,000만 원 이하</td>
+      </tr>
+      <tr>
+        <td class="k2">의료기관의 장</td>
+        <td>정당한 사유 없이 지역의사 근무 상황 자료 미제출 또는 거짓 제출</td>
+        <td style="font-weight:700;color:var(--accent)">500만 원 이하</td>
+      </tr>
+      <tr>
+        <td class="k2">복무형 지역의사</td>
+        <td>근무 관련 상황을 보고하지 않거나 거짓으로 보고한 경우</td>
+        <td style="font-weight:700;color:var(--accent)">500만 원 이하</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ⑧ 지역의사 지원
+════════════════════════════════════════ -->
+<div class="sec" id="tab-support">
+  <p class="page-h">지역의사 지원</p>
+  <p class="page-s">복무 중 지원 및 의무복무 완료 후 우대 지원 (법 제12·14조)</p>
+
+  <div class="ib">
+    <div class="ib-h">🏢 지역의사지원센터 <span class="tag green">복무 중 지원</span></div>
+    <div class="al green" style="margin-bottom:10px">
+      보건복지부장관은 지역의사에게 사명감 부여 및 지속적 근무 촉진을 위한 지원을 실시하며, 이를 위해 지역의사지원센터를 운영합니다.
+    </div>
+    <table class="tbl">
+      <thead><tr><th>지원 종류</th><th>세부 내용</th></tr></thead>
+      <tr><td class="k2">주거 안정 지원</td><td>의무복무지역 내 주거 안정을 위한 지원</td></tr>
+      <tr><td class="k2">직무교육 지원</td><td>의무복무 수행에 필요한 직무교육 및 연수 프로그램 지원</td></tr>
+      <tr><td class="k2">경력개발 지원</td><td>진로 및 경력개발을 위한 상담·지원</td></tr>
+      <tr><td class="k2">해외 연수 지원</td><td>국내외 연수 프로그램 지원</td></tr>
+      <tr><td class="k2">권익보호</td><td>지역의사의 권익보호 및 관련 의견 제시</td></tr>
+      <tr><td class="k2">진로상담·정보 제공</td><td>지역의사선발전형 입학 학생이 지역의사가 되기 위한 진로상담 및 정보 제공</td></tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🏗️ 지역의사지원센터 구성 <span class="tag">지원고시 제12조</span></div>
+    <table class="tbl">
+      <thead><tr><th>구분</th><th>업무 내용</th></tr></thead>
+      <tr>
+        <td class="k2">중앙지역의사지원센터</td>
+        <td>
+          • 권역지원센터 업무 총괄·조정 및 협력 지원<br>
+          • 지역의사 지원 관련 표준교육 프로그램 개발·보급<br>
+          • 지역의사 지원 업무 관련 자료·정보 수집 및 제공
+        </td>
+      </tr>
+      <tr>
+        <td class="k2">권역지역의사지원센터</td>
+        <td>
+          • 의과대학 소재지 구분을 고려한 권역 단위 설치·운영<br>
+          • 지역의사의 진로·경력개발, 직무교육, 국내외 연수, 주거 안정, 권익보호 지원<br>
+          • 의무복무기관의 종류 및 범위 등에 대한 의견 제시
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ib">
+    <div class="ib-h">🎖️ 의무복무 완료 후 우대 지원 <span class="tag green">복무 완료 후</span></div>
+    <table class="tbl">
+      <thead><tr><th>지원 종류</th><th>내용</th></tr></thead>
+      <tr>
+        <td class="k2">공공의료기관 우선 채용</td>
+        <td>의무복무 완료 후 보건복지부장관, 지방자치단체의 장, 의무복무기관의 장이 해당 기관 또는 지역 내 공공보건의료기관에 <strong>우선 채용 우대조치</strong> 가능 (법 제12조제2항)</td>
+      </tr>
+      <tr>
+        <td class="k2">의료취약지 개원 지원</td>
+        <td>의무복무 완료 후 해당 시·도 내 「공공보건의료에 관한 법률」 제12조에 따른 의료취약지에서 의료기관을 개설·운영하려는 경우 시·도지사가 <strong>행정적·재정적 지원</strong> 가능 (법 제12조제3항)</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ⑩ 선발인원표
+════════════════════════════════════════ -->
+<div class="sec" id="tab-tables">
+  <p class="page-h">2027학년도 선발인원표</p>
+  <p class="page-s">진료권 선발 359명 + 광역권 선발 131명 = 총 490명 (시행령 별표 1·2, 선발고시)</p>
+
+  <!-- 지역 필터 -->
+  <div class="ib" style="margin-bottom:12px">
+    <div class="ib-h" style="margin-bottom:9px">🗺️ 지역 선택 <span class="tag">중복 선택 가능</span></div>
+    <div class="rgn-btns" id="rgnBtns">
+      <button class="rgn-btn on" data-rgn="all">전체</button>
+      <button class="rgn-btn" data-rgn="r1">❶ 대전·충남</button>
+      <button class="rgn-btn" data-rgn="r2">❷ 충북</button>
+      <button class="rgn-btn" data-rgn="r3">❸ 광주·전남</button>
+      <button class="rgn-btn" data-rgn="r4">❹ 전북</button>
+      <button class="rgn-btn" data-rgn="r5">❺ 대구·경북</button>
+      <button class="rgn-btn" data-rgn="r6">❻ 부산·울산·경남</button>
+      <button class="rgn-btn" data-rgn="r7">❼ 강원</button>
+      <button class="rgn-btn" data-rgn="r8">❽ 제주</button>
+      <button class="rgn-btn" data-rgn="r9">❾ 경기·인천</button>
+    </div>
+  </div>
+
+  <!-- ① 진료권 선발 -->
+  <div class="ib" id="sec-jryo">
+    <div class="ib-h">① 진료권 선발 <span class="tag">선발 지역(진료권)이 본인의 의무복무지역</span></div>
+
+    <!-- ❶ 대전·충남 -->
+    <div class="rgn-block" data-rgn="r1">
+      <p class="tbl-region">❶ 대전광역시·충청남도</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky">
+          <thead>
+            <tr><th class="col-fix">진료권</th><th>건양대</th><th>단국대</th><th>순천향대</th><th>을지대</th><th>충남대</th><th class="total">소계</th></tr>
+            <tr class="tbl-sub"><td class="col-fix" colspan="7">광역권: 대전·세종·충남·충북 / 중학교: 대전·세종·충남·충북</td></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-fix">천안권</td><td>1</td><td>3</td><td>4</td><td>1</td><td>6</td><td class="total">15</td></tr>
+            <tr><td class="col-fix">공주권</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td class="total">6</td></tr>
+            <tr><td class="col-fix">서산권</td><td>1</td><td>3</td><td>3</td><td>1</td><td>5</td><td class="total">13</td></tr>
+            <tr><td class="col-fix">논산권</td><td>1</td><td>2</td><td>2</td><td>1</td><td>3</td><td class="total">9</td></tr>
+            <tr><td class="col-fix">홍성권</td><td>1</td><td>2</td><td>2</td><td>1</td><td>3</td><td class="total">9</td></tr>
+            <tr class="tbl-sum"><td class="col-fix"><strong>정원 합계</strong></td><td>6</td><td>15</td><td>18</td><td>6</td><td>27</td><td class="total"><strong>72</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ❷ 충북 -->
+    <div class="rgn-block" data-rgn="r2">
+      <p class="tbl-region">❷ 충청북도</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky">
+          <thead>
+            <tr><th class="col-fix">진료권</th><th>건국대</th><th>충북대</th><th class="total">소계</th></tr>
+            <tr class="tbl-sub"><td class="col-fix" colspan="4">광역권: 대전·세종·충남·충북 / 중학교: 대전·세종·충남·충북</td></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-fix">청주권</td><td>3</td><td>19</td><td class="total">22</td></tr>
+            <tr><td class="col-fix">충주권</td><td>1</td><td>6</td><td class="total">7</td></tr>
+            <tr><td class="col-fix">제천권</td><td>1</td><td>2</td><td class="total">3</td></tr>
+            <tr class="tbl-sum"><td class="col-fix"><strong>정원 합계</strong></td><td>7</td><td>39</td><td class="total"><strong>46</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ❸ 광주·전남 -->
+    <div class="rgn-block" data-rgn="r3">
+      <p class="tbl-region">❸ 광주광역시 (전남 의과대학 포함)</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky">
+          <thead>
+            <tr><th class="col-fix">진료권</th><th>전남대</th><th>조선대</th><th class="total">소계</th></tr>
+            <tr class="tbl-sub"><td class="col-fix" colspan="4">광역권: 광주·전남·전북 / 중학교: 광주·전남·전북</td></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-fix">목포권</td><td>6</td><td>4</td><td class="total">10</td></tr>
+            <tr><td class="col-fix">여수권</td><td>2</td><td>1</td><td class="total">3</td></tr>
+            <tr><td class="col-fix">순천권</td><td>7</td><td>4</td><td class="total">11</td></tr>
+            <tr><td class="col-fix">나주권</td><td>3</td><td>2</td><td class="total">5</td></tr>
+            <tr><td class="col-fix">해남권</td><td>2</td><td>1</td><td class="total">3</td></tr>
+            <tr><td class="col-fix">영광권</td><td>2</td><td>1</td><td class="total">3</td></tr>
+            <tr class="tbl-sum"><td class="col-fix"><strong>정원 합계</strong></td><td>31</td><td>19</td><td class="total"><strong>50</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ❹ 전북 -->
+    <div class="rgn-block" data-rgn="r4">
+      <p class="tbl-region">❹ 전북특별자치도</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky">
+          <thead>
+            <tr><th class="col-fix">진료권</th><th>원광대</th><th>전북대</th><th class="total">소계</th></tr>
+            <tr class="tbl-sub"><td class="col-fix" colspan="4">광역권: 광주·전남·전북 / 중학교: 광주·전남·전북</td></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-fix">전주권</td><td>7</td><td>9</td><td class="total">16</td></tr>
+            <tr><td class="col-fix">군산권</td><td>1</td><td>1</td><td class="total">2</td></tr>
+            <tr><td class="col-fix">익산권</td><td>1</td><td>1</td><td class="total">2</td></tr>
+            <tr><td class="col-fix">정읍권</td><td>2</td><td>2</td><td class="total">4</td></tr>
+            <tr><td class="col-fix">남원권</td><td>1</td><td>2</td><td class="total">3</td></tr>
+            <tr class="tbl-sum"><td class="col-fix"><strong>정원 합계</strong></td><td>17</td><td>21</td><td class="total"><strong>38</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ❺ 대구·경북 -->
+    <div class="rgn-block" data-rgn="r5">
+      <p class="tbl-region">❺ 대구광역시·경상북도</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky">
+          <thead>
+            <tr><th class="col-fix">진료권</th><th>경북대</th><th>계명대</th><th>대구가톨릭대</th><th>동국대</th><th>영남대</th><th class="total">소계</th></tr>
+            <tr class="tbl-sub"><td class="col-fix" colspan="7">광역권: 대구·경북 / 중학교: 대구·경북</td></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-fix">포항권</td><td>4</td><td>2</td><td>2</td><td>1</td><td>2</td><td class="total">11</td></tr>
+            <tr><td class="col-fix">경주권</td><td>5</td><td>3</td><td>2</td><td>1</td><td>2</td><td class="total">13</td></tr>
+            <tr><td class="col-fix">안동권</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="total">6</td></tr>
+            <tr><td class="col-fix">구미권</td><td>5</td><td>3</td><td>2</td><td>1</td><td>2</td><td class="total">13</td></tr>
+            <tr><td class="col-fix">영주권</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="total">5</td></tr>
+            <tr><td class="col-fix">상주권</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="total">4</td></tr>
+            <tr class="tbl-sum"><td class="col-fix"><strong>정원 합계</strong></td><td>26</td><td>15</td><td>13</td><td>5</td><td>13</td><td class="total"><strong>72</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ❻ 부산·울산·경남 -->
+    <div class="rgn-block" data-rgn="r6">
+      <p class="tbl-region">❻ 부산광역시·울산광역시·경상남도</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky">
+          <thead>
+            <tr><th class="col-fix">진료권</th><th>경상국립대</th><th>고신대</th><th>동아대</th><th>부산대</th><th>울산대</th><th>인제대</th><th class="total">소계</th></tr>
+            <tr class="tbl-sub"><td class="col-fix" colspan="8">광역권: 부산·울산·경남 / 중학교: 부산·울산·경남</td></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-fix">창원권</td><td>5</td><td>1</td><td>4</td><td>7</td><td>1</td><td>4</td><td class="total">22</td></tr>
+            <tr><td class="col-fix">진주권</td><td>3</td><td>1</td><td>2</td><td>4</td><td>1</td><td>2</td><td class="total">13</td></tr>
+            <tr><td class="col-fix">통영권</td><td>2</td><td>1</td><td>1</td><td>3</td><td>1</td><td>1</td><td class="total">9</td></tr>
+            <tr><td class="col-fix">김해권</td><td>5</td><td>1</td><td>4</td><td>7</td><td>1</td><td>3</td><td class="total">21</td></tr>
+            <tr><td class="col-fix">거창권</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="total">6</td></tr>
+            <tr class="tbl-sum"><td class="col-fix"><strong>정원 합계</strong></td><td>22</td><td>7</td><td>17</td><td>31</td><td>5</td><td>15</td><td class="total"><strong>97</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ❼ 강원 -->
+    <div class="rgn-block" data-rgn="r7">
+      <p class="tbl-region">❼ 강원특별자치도</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky">
+          <thead>
+            <tr><th class="col-fix">진료권</th><th>가톨릭관동대</th><th>강원대</th><th>연세대(원주)</th><th>한림대</th><th class="total">소계</th></tr>
+            <tr class="tbl-sub"><td class="col-fix" colspan="6">광역권: 강원 / 중학교: 강원</td></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-fix">춘천권</td><td>1</td><td>8</td><td>2</td><td>1</td><td class="total">12</td></tr>
+            <tr><td class="col-fix">원주권</td><td>1</td><td>7</td><td>2</td><td>1</td><td class="total">11</td></tr>
+            <tr><td class="col-fix">영월권</td><td>1</td><td>2</td><td>1</td><td>1</td><td class="total">5</td></tr>
+            <tr><td class="col-fix">강릉권</td><td>1</td><td>4</td><td>1</td><td>1</td><td class="total">7</td></tr>
+            <tr><td class="col-fix">동해권</td><td>1</td><td>3</td><td>1</td><td>1</td><td class="total">6</td></tr>
+            <tr><td class="col-fix">속초권</td><td>1</td><td>3</td><td>1</td><td>1</td><td class="total">6</td></tr>
+            <tr class="tbl-sum"><td class="col-fix"><strong>정원 합계</strong></td><td>6</td><td>39</td><td>11</td><td>7</td><td class="total"><strong>63</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ❽ 제주 -->
+    <div class="rgn-block" data-rgn="r8">
+      <p class="tbl-region">❽ 제주특별자치도</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky">
+          <thead>
+            <tr><th class="col-fix">진료권</th><th>제주대</th><th class="total">소계</th></tr>
+            <tr class="tbl-sub"><td class="col-fix" colspan="3">광역권: 제주 / 중학교: 제주</td></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-fix">제주권</td><td>11</td><td class="total">11</td></tr>
+            <tr><td class="col-fix">서귀포권</td><td>8</td><td class="total">8</td></tr>
+            <tr class="tbl-sum"><td class="col-fix"><strong>정원 합계</strong></td><td>28</td><td class="total"><strong>28</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ❾ 경기·인천 -->
+    <div class="rgn-block" data-rgn="r9">
+      <p class="tbl-region">❾ 경기도·인천광역시 <span style="font-weight:400;color:var(--accent);font-size:10px">※ 광역권 모집 없음</span></p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky">
+          <thead>
+            <tr><th class="col-fix">진료권</th><th>가천대</th><th>성균관대</th><th>아주대</th><th>인하대</th><th>차의과학대</th><th class="total">소계</th></tr>
+            <tr class="tbl-sub"><td class="col-fix" colspan="7">중학교·고등학교 모두 동일 진료권 내 이수·거주 필수</td></tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-fix">의정부권</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="total">4</td></tr>
+            <tr><td class="col-fix">남양주권</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="total">6</td></tr>
+            <tr><td class="col-fix">이천권</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="total">3</td></tr>
+            <tr><td class="col-fix">포천권</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="total">5</td></tr>
+            <tr><td class="col-fix">인천서북권</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="total">3</td></tr>
+            <tr><td class="col-fix">인천중부권</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td class="total">3</td></tr>
+            <tr class="tbl-sum"><td class="col-fix"><strong>정원 합계</strong></td><td>7</td><td>3</td><td>6</td><td>6</td><td>2</td><td class="total"><strong>24</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;padding:11px 14px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:10px;text-align:center;font-weight:700;font-size:13px">
+      진료권 선발 총계: <strong>359명</strong>
+    </div>
+  </div>
+
+  <!-- ② 광역권 선발 -->
+  <div class="ib" id="sec-gwang">
+    <div class="ib-h">② 광역권 선발 <span class="tag">선발 지역(광역권) 내 진료권이 본인의 의무복무지역</span></div>
+
+    <div class="rgn-block" data-rgn="r1 r2">
+      <p class="tbl-region">대전·세종·충남·충북 (❶ 대전·충남 + ❷ 충북 공동)</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky tbl-gwang">
+          <thead><tr><th class="col-fix">광역권</th><th>건양대</th><th>단국대</th><th>순천향대</th><th>을지대</th><th>충남대</th><th>건국대</th><th>충북대</th><th class="total">소계</th></tr></thead>
+          <tbody>
+            <tr><td class="col-fix"><strong>대전·세종·충남·충북</strong></td><td>1</td><td>4</td><td>6</td><td>1</td><td>8</td><td>2</td><td>12</td><td class="total"><strong>34</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rgn-block" data-rgn="r3 r4">
+      <p class="tbl-region">광주·전남·전북 (❸ 광주·전남 + ❹ 전북 공동)</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky tbl-gwang">
+          <thead><tr><th class="col-fix">광역권</th><th>전남대</th><th>조선대</th><th>원광대</th><th>전북대</th><th class="total">소계</th></tr></thead>
+          <tbody>
+            <tr><td class="col-fix"><strong>광주·전남·전북</strong></td><td>9</td><td>6</td><td>5</td><td>6</td><td class="total"><strong>26</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rgn-block" data-rgn="r5">
+      <p class="tbl-region">대구·경북 (❺)</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky tbl-gwang">
+          <thead><tr><th class="col-fix">광역권</th><th>경북대</th><th>계명대</th><th>대구가톨릭대</th><th>동국대</th><th>영남대</th><th class="total">소계</th></tr></thead>
+          <tbody>
+            <tr><td class="col-fix"><strong>대구·경북</strong></td><td>8</td><td>4</td><td>4</td><td>0</td><td>4</td><td class="total"><strong>20</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rgn-block" data-rgn="r6">
+      <p class="tbl-region">부산·울산·경남 (❻)</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky tbl-gwang">
+          <thead><tr><th class="col-fix">광역권</th><th>경상국립대</th><th>고신대</th><th>동아대</th><th>부산대</th><th>울산대</th><th>인제대</th><th class="total">소계</th></tr></thead>
+          <tbody>
+            <tr><td class="col-fix"><strong>부산·울산·경남</strong></td><td>6</td><td>2</td><td>5</td><td>9</td><td>0</td><td>4</td><td class="total"><strong>26</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rgn-block" data-rgn="r7">
+      <p class="tbl-region">강원 (❼)</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky tbl-gwang">
+          <thead><tr><th class="col-fix">광역권</th><th>가톨릭관동대</th><th>강원대</th><th>연세대(원주)</th><th>한림대</th><th class="total">소계</th></tr></thead>
+          <tbody>
+            <tr><td class="col-fix"><strong>강원</strong></td><td>0</td><td>12</td><td>3</td><td>1</td><td class="total"><strong>16</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rgn-block" data-rgn="r8">
+      <p class="tbl-region">제주 (❽)</p>
+      <div class="tbl-scroll">
+        <table class="tbl tbl-sticky tbl-gwang">
+          <thead><tr><th class="col-fix">광역권</th><th>제주대</th><th class="total">소계</th></tr></thead>
+          <tbody>
+            <tr><td class="col-fix"><strong>제주</strong></td><td>9</td><td class="total"><strong>9</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rgn-block" data-rgn="r9">
+      <div class="al red" style="font-size:11px;margin-top:4px">❾ 경기·인천 소재 의과대학은 광역권 미선발</div>
+    </div>
+
+    <div style="margin-top:14px;padding:11px 14px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:10px;text-align:center;font-weight:700;font-size:13px">
+      광역권 선발 총계: <strong>131명</strong>
+    </div>
+  </div>
+
+  <!-- 최종 합계 -->
+  <div style="padding:14px;background:var(--accent);color:#fff;border-radius:12px;text-align:center;margin-bottom:14px">
+    <div style="font-size:11px;opacity:.85;margin-bottom:4px">2027학년도 전체 선발인원</div>
+    <div style="font-size:28px;font-weight:700;font-family:'Noto Serif KR',serif">490명</div>
+    <div style="font-size:11px;opacity:.85;margin-top:4px">진료권 359명 + 광역권 131명</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ⑨ 기간 계산기<!-- ══════════════════════════════════════
+     ⑨ 기간 계산기
+════════════════════════════════════════ -->
+<div class="sec" id="tab-calc">
+  <p class="page-h">잔여 의무복무 기간 계산기</p>
+  <p class="page-s">수련 조건에 따른 실질 의무복무 기간을 확인하세요</p>
+
+  <div class="al gold">
+    <strong>📌 참고사항</strong>
+    이 계산기는 법령 규정에 따른 참고용 계산 도구입니다. 병역의무 기간, 면허 정지 기간, 육아휴직 등 실제 불산입 기간은 개별 상황에 따라 달라질 수 있습니다. 정확한 기간은 관할 시·도지사에게 확인하세요.
+  </div>
+
+  <div class="ib">
+    <div class="cf">
+      <label>수련 장소</label>
+      <select id="cLoc">
+        <option value="inside">본인 의무복무지역 내 수련</option>
+        <option value="outside">본인 의무복무지역 외 수련</option>
+      </select>
+    </div>
+
+    <div id="cSubjectWrap">
+      <div class="cf">
+        <label>수련 전문과목 및 기간</label>
+        <select id="cSubject">
+          <optgroup label="▶ 전부 산입 (9개 과목)">
+            <option value="full:36">내과 — 3년 레지던트</option>
+            <option value="full:36">신경과 — 3년 레지던트</option>
+            <option value="full:48">외과 — 4년 레지던트</option>
+            <option value="full:48">신경외과 — 4년 레지던트</option>
+            <option value="full:48">심장혈관흉부외과 — 4년 레지던트</option>
+            <option value="full:48">산부인과 — 4년 레지던트</option>
+            <option value="full:36">소아청소년과 — 3년 레지던트</option>
+            <option value="full:48">응급의학과 — 4년 레지던트</option>
+            <option value="full:36">가정의학과 — 3년 레지던트</option>
+          </optgroup>
+          <optgroup label="▶ 1/2 산입 (기타 전문과목)">
+            <option value="half:36">기타 전문과목 — 3년 레지던트</option>
+            <option value="half:48">기타 전문과목 — 4년 레지던트</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+
+    <div class="cf">
+      <label>인턴 과정 이수 여부</label>
+      <select id="cIntern">
+        <option value="no">인턴 없음 (또는 해당 없음)</option>
+        <option value="inside_yes">의무복무지역 내에서 인턴 1년 이수 (1/2 산입)</option>
+        <option value="outside_yes">의무복무지역 외에서 인턴 1년 이수 (불산입)</option>
+      </select>
+    </div>
+
+    <div class="cf">
+      <label>출산 횟수 (여성 지역의사, 1회당 3개월 산입)</label>
+      <select id="cBirth">
+        <option value="0">해당 없음 (0회)</option>
+        <option value="1">1회 (+3개월 산입)</option>
+        <option value="2">2회 (+6개월 산입)</option>
+        <option value="3">3회 (+9개월 산입)</option>
+      </select>
+    </div>
+
+    <button class="cbtn" onclick="doCalc()">계산하기</button>
+
+    <div class="cres" id="cRes">
+      <div class="cres-box">
+        <div class="rl">잔여 의무복무 기간</div>
+        <div class="rv" id="cRV">—</div>
+        <div class="rs" id="cRS"></div>
+      </div>
+      <div class="cdet" id="cDet"></div>
+      <div class="al blue" style="margin-top:9px;font-size:11px">
+        ※ 병역의무, 시정명령 불이행, 면허 정지·취소, 30일 이상 입원, 육아·질병 휴직, 직무 무관 연구·연수 기간은 별도로 불산입되어 실질 의무복무 기간이 늘어날 수 있습니다.
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+/* ─── 대학 팝업 ──────────────────────────────────── */
+function openUnivPopup(el) {
+  const univ = el.dataset.univ;
+  const rows = el.dataset.rows;   // "천안권:1, 공주권:1, ..."
+  const total = el.dataset.total;
+
+  document.getElementById('univPopupTitle').textContent = univ + ' 진료권별 선발인원';
+
+  const tbody = document.getElementById('univPopupBody');
+  tbody.innerHTML = rows.split(',').map(r => {
+    const [name, cnt] = r.trim().split(':');
+    const n = parseInt(cnt);
+    return `<tr>
+      <td style="text-align:left;font-weight:500">${name.trim()}</td>
+      <td style="text-align:center;font-weight:600;color:${n > 0 ? 'var(--blue)' : 'var(--lgray)'}">${n > 0 ? n + '명' : '—'}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('univPopupTotal').textContent = total + '명';
+  document.getElementById('univPopup').classList.add('open');
+}
+function closeUnivPopup(e) {
+  if (!e || e.target === document.getElementById('univPopup') || e.target.classList.contains('univ-popup-bg') || e.target.classList.contains('univ-popup-close')) {
+    document.getElementById('univPopup').classList.remove('open');
+  }
+}
+window.addEventListener('load', function() {
+  document.querySelectorAll('.utag-btn').forEach(el => {
+    el.addEventListener('click', () => openUnivPopup(el));
+  });
+});
+
+/* ─── 지역 필터 ──────────────────────────────────── */
+function initRgnFilter() {
+  const btns = document.querySelectorAll('.rgn-btn');
+  const blocks = document.querySelectorAll('.rgn-block');
+  let selected = new Set(); // 선택된 지역들 (비어있으면 전체)
+
+  function applyFilter() {
+    const allBtn = document.querySelector('.rgn-btn[data-rgn="all"]');
+    if (selected.size === 0) {
+      // 전체 표시
+      allBtn.classList.add('on');
+      blocks.forEach(b => b.classList.remove('hidden'));
+    } else {
+      allBtn.classList.remove('on');
+      blocks.forEach(b => {
+        // data-rgn이 공백 구분 복수 가능 (예: "r1 r2")
+        const blockRgns = b.dataset.rgn.split(' ');
+        const show = blockRgns.some(r => selected.has(r));
+        b.classList.toggle('hidden', !show);
+      });
+    }
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const rgn = btn.dataset.rgn;
+      if (rgn === 'all') {
+        selected.clear();
+        btns.forEach(b => b.classList.remove('on'));
+      } else {
+        if (selected.has(rgn)) {
+          selected.delete(rgn);
+          btn.classList.remove('on');
+        } else {
+          selected.add(rgn);
+          btn.classList.add('on');
+        }
+      }
+      applyFilter();
+    });
+  });
+}
+window.addEventListener('load', initRgnFilter);
+
+/* ─── 헤더·탭 높이 동적 계산 ──────────────────────── */
+function adjustLayout() {
+  const hd   = document.querySelector('.hd');
+  const tabs = document.querySelector('.tabs');
+  const main = document.querySelector('.main');
+  const hdH  = hd.offsetHeight;
+  tabs.style.top = hdH + 'px';
+  main.style.paddingTop = (hdH + tabs.offsetHeight + 14) + 'px';
+}
+window.addEventListener('load',   adjustLayout);
+window.addEventListener('resize', adjustLayout);
+
+/* ─── SEARCH DATA ─────────────────────────────────────── */
+const SD = [
+  {s:'개요',t:'overview',h:'제도 목적',b:'지역 간 의료인력 불균형 해소 및 지역의료 질 향상을 위해 서울을 제외한 32개 의과대학에서 지역 인재를 선발하는 제도입니다.'},
+  {s:'개요',t:'overview',h:'선발 규모',b:'2027학년도 490명, 2028~2031학년도 매년 613명 선발. 서울을 제외한 전국 32개 의과대학이 대상입니다.'},
+  {s:'개요',t:'overview',h:'조건부 면허',b:'의사 국가시험 합격 즉시 10년 의무복무 조건이 붙은 조건부 면허 발급. 반환금 납부 여부와 무관하게 반드시 조건부 면허만 받을 수 있습니다.'},
+  {s:'개요',t:'overview',h:'법적 근거',b:'지역의사의 양성 및 지원 등에 관한 법률 (법률 제21239호), 2026년 2월 24일 시행.'},
+  {s:'자격요건',t:'qualify',h:'학교 소재지 요건',b:'해당 의과대학 소재 지역의 중학교 및 고등학교를 입학부터 졸업까지 전 교육과정 이수해야 합니다.'},
+  {s:'자격요건',t:'qualify',h:'거주 요건',b:'중·고교 재학기간 중 해당 학교 소재 지역에 실제 거주해야 합니다. 부모 거주지는 요건이 아닙니다.'},
+  {s:'자격요건',t:'qualify',h:'경기·인천 특례',b:'경기·인천 소재 의과대학은 광역권 모집 없음. 중학교와 고등학교 모두 동일 진료권 내에서 이수 및 거주한 경우에만 지원 가능합니다.'},
+  {s:'자격요건',t:'qualify',h:'진료권 vs 광역권',b:'동일 진료권에서 중·고교를 이수하면 진료권·광역권 모두 지원 가능. 도 내 다른 진료권으로 전학한 경우 광역권만 지원 가능. 다른 광역권으로 전학하면 지원 불가.'},
+  {s:'학비지원',t:'tuition',h:'학비 지원 항목',b:'등록금(수업료 포함), 교재비, 실습비, 주거비(기숙사비 포함), 기타 필수 비용을 정규 교육과정 중 국가와 지자체가 지원합니다.'},
+  {s:'학비지원',t:'tuition',h:'학비 지원 중단',b:'휴학, 유급, 정학 등 징계, 전과 시 학비 지원이 중단됩니다. 관련 사유 해소 시 재개됩니다. 전과 시 반환금 발생 대상.'},
+  {s:'학비지원',t:'tuition',h:'반환금 발생 사유',b:'퇴학·제적·자퇴, 졸업 후 3년 내 국가시험 미합격, 의무복무 중 면허 취소, 의무복무 불이행 시 지원 학비 전액과 연 5% 법정이자를 반환해야 합니다.'},
+  {s:'학비지원',t:'tuition',h:'반환금 면제·감면',b:'사망, 심한 장애인 등록, 귀책 없는 부득이한 사유 시 전부 면제. 의무복무 중 면허 취소 시 이행 비율(이행 개월수÷120)만큼 비례 감면.'},
+  {s:'학비지원',t:'tuition',h:'반환금 납부기한',b:'5천만 원 이하: 1년 이내. 5천만 원 초과~1억 원 이하: 3년 이내. 1억 원 초과: 5년 이내. 분할납부 신청 가능.'},
+  {s:'의무복무',t:'duty',h:'의무복무 기간',b:'10년. 의무복무지역에서 근무를 시작한 날부터 기산합니다. 월간 근무일수 15일 미만인 달은 산입 불가.'},
+  {s:'의무복무',t:'duty',h:'의무복무지역',b:'본인의 고등학교 소재지로서, 대학 지역의사선발전형 공고에 게시된 의무복무지역입니다. 대학의 장이 반드시 선발과 동시에 공고해야 합니다.'},
+  {s:'의무복무',t:'duty',h:'의무복무기관',b:'공공보건의료기관, 지역보건의료기관(보건소 등), 응급의료기관(응급실 전담의사), 책임의료기관 등에서 근무 가능합니다. 보건복지부장관이 매년 목록 공표.'},
+  {s:'의무복무',t:'duty',h:'겸직 금지',b:'의무복무 완료 전까지 의무복무지역 외 의료기관 또는 목록에 없는 의료기관에서 근무 불가합니다. 전공의 수련은 예외.'},
+  {s:'의무복무',t:'duty',h:'불산입 사유',b:'병역의무 이행, 전문의 수련(원칙), 시정명령 불이행 기간, 면허 정지·취소 기간, 30일 이상 입원·요양, 육아·질병 휴직, 직무 무관 연구·연수 등은 의무복무 기간에서 제외됩니다.'},
+  {s:'의무복무',t:'duty',h:'출산 산입',b:'여성 복무형 지역의사가 출산한 경우 3개월을 의무복무 기간에 산입합니다.'},
+  {s:'전공의수련',t:'resident',h:'수련기간 산입 원칙',b:'전문의 수련기간은 원칙적으로 의무복무 기간에 불산입입니다. 의무복무지역 내 수련 시에만 전부 또는 1/2이 산입됩니다. 지역 외 수련 시 전체 불산입.'},
+  {s:'전공의수련',t:'resident',h:'9개 과목 전부 산입',b:'의무복무지역 내 수련병원에서 내과, 신경과, 외과, 신경외과, 심장혈관흉부외과, 산부인과, 소아청소년과, 응급의학과, 가정의학과 수련 시 레지던트 기간 전부 산입.'},
+  {s:'전공의수련',t:'resident',h:'기타 과목 1/2 산입',b:'의무복무지역 내에서 9개 과목 외 나머지 전문과목 수련 시 수련기간의 1/2 산입. 인턴과정도 1/2 산입.'},
+  {s:'전공의수련',t:'resident',h:'별도 지정 신청',b:'의무복무지역 내 9개 과목 수련이 불가한 경우 수련병원 소재지를 별도 의무복무지역으로 지정 신청 가능. 보건복지부장관에게 신청서 제출.'},
+  {s:'복무지역변경',t:'change',h:'변경 가능 사유',b:'의무복무기관 부재, 본인·가족 중대 질병·상해, 기타 부득이한 사유로 보건복지부장관이 인정하는 경우에만 변경 신청 가능합니다.'},
+  {s:'복무지역변경',t:'change',h:'변경 신청 절차',b:'사유 발생일로부터 15일 이내에 관할 시·도지사에게 변경 신청서와 증빙서류를 제출합니다. 보건복지부장관이 최종 승인 여부를 결정합니다.'},
+  {s:'위반제재',t:'penalty',h:'시정명령 (1단계)',b:'의무복무 기간·지역 위반, 겸직금지 위반, 복무상황 보고 의무 위반 시 서면으로 시정명령 발부. 이행기간 1~2개월.'},
+  {s:'위반제재',t:'penalty',h:'면허 자격 정지 (2단계)',b:'시정명령 이행기간 내 미이행 시 1년 이내 의사 면허 자격 정지 + 과태료 최대 1,000만 원. 면허 정지 기간은 의무복무 기간에서 제외됩니다.'},
+  {s:'위반제재',t:'penalty',h:'면허 취소 (3단계)',b:'면허 정지 3회 이상 또는 지속적 불이행 시 청문 절차 후 면허 취소. 취소 후 의무복무 이행 조건부 재교부만 가능.'},
+  {s:'위반제재',t:'penalty',h:'과태료',b:'시정명령 미이행: 1,000만 원 이하. 자료 미제출·거짓 제출, 근무상황 미보고·거짓보고: 각 500만 원 이하.'},
+  {s:'선발인원표',t:'tables',h:'진료권 선발 인원표',b:'2027학년도 진료권 선발 총 359명. 대전·충남 72명, 충북 46명, 광주·전남 50명, 전북 38명, 대구·경북 72명, 부산·울산·경남 97명, 강원 63명, 제주 28명, 경기·인천 24명.'},
+  {s:'선발인원표',t:'tables',h:'광역권 선발 인원표',b:'2027학년도 광역권 선발 총 131명. 대전·세종·충남·충북 34명, 광주·전남·전북 26명, 대구·경북 20명, 부산·울산·경남 26명, 강원 16명, 제주 9명. 경기·인천은 광역권 미선발.'},
+  {s:'선발인원표',t:'tables',h:'대학별 선발 정원',b:'경상국립대 22, 고신대 7, 동아대 17, 부산대 31, 울산대 5, 인제대 15, 경북대 26, 계명대 15, 대구가톨릭대 13, 동국대 5, 영남대 13, 전남대 31, 조선대 19, 원광대 17, 전북대 21, 건양대 6, 단국대 15, 순천향대 18, 을지대 6, 충남대 27, 건국대 7, 충북대 39, 가톨릭관동대 6, 강원대 39, 연세대 11, 한림대 7, 제주대 28, 가천대 7, 성균관대 3, 아주대 6, 인하대 6, 차의과학대 2.'},
+  {s:'지역의사지원',t:'support',h:'의무복무 완료 후 우대',b:'공공보건의료기관 우선 채용 우대조치 가능. 의료취약지 개원 시 시·도지사의 행정적·재정적 지원 가능.'},
+];
+
+/* ─── SEARCH ─────────────────────────────────────── */
+const sInput = document.getElementById('sInput');
+const sX = document.getElementById('sX');
+const srBox = document.getElementById('srBox');
+const srCount = document.getElementById('srCount');
+const srList = document.getElementById('srList');
+
+sInput.addEventListener('input', function(){
+  const q = this.value.trim();
+  sX.style.display = q ? 'flex' : 'none';
+  if(!q){ hideSearch(); return; }
+  runSearch(q);
+});
+sX.addEventListener('click', ()=>{ sInput.value=''; sX.style.display='none'; hideSearch(); });
+
+function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function hl(txt,q){ return txt.replace(new RegExp('('+esc(q)+')','gi'),'<mark>$1</mark>'); }
+
+function runSearch(q){
+  const res = SD.filter(d=> d.h.includes(q)||d.b.includes(q)||d.s.includes(q));
+  srCount.textContent = `"${q}" 검색 결과: ${res.length}건`;
+  srList.innerHTML = res.map(r=>`
+    <div class="sr-item" onclick="goTab('${r.t}')">
+      <div class="sr-sec">${r.s}</div>
+      <div class="sr-title">${hl(r.h,q)}</div>
+      <div class="sr-text">${hl(r.b,q)}</div>
+    </div>`).join('');
+  srBox.classList.add('on');
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+}
+
+function hideSearch(){
+  srBox.classList.remove('on');
+  const activeTab = document.querySelector('.tab.on');
+  if(activeTab) document.getElementById('tab-'+activeTab.dataset.tab).classList.add('on');
+}
+
+function goTab(t){
+  sInput.value=''; sX.style.display='none'; srBox.classList.remove('on');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelector(`.tab[data-tab="${t}"]`).classList.add('on');
+  document.getElementById('tab-'+t).classList.add('on');
+}
+
+/* ─── TABS ─────────────────────────────────────── */
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    sInput.value=''; sX.style.display='none'; srBox.classList.remove('on');
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+    document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+    this.classList.add('on');
+    document.getElementById('tab-'+this.dataset.tab).classList.add('on');
+  });
+});
+
+/* ─── TABS STICKY TOP 보정 ─────────────────────────── */
+function fixTabsTop() {
+  const hd = document.querySelector('.hd');
+  const tabs = document.getElementById('tabBar');
+  if (hd && tabs) {
+    tabs.style.top = hd.offsetHeight + 'px';
+  }
+}
+fixTabsTop();
+window.addEventListener('resize', fixTabsTop);
+document.getElementById('cLoc').addEventListener('change',function(){
+  document.getElementById('cSubjectWrap').style.display =
+    this.value==='outside' ? 'none' : 'block';
+});
+
+/* ─── CALCULATOR ─────────────────────────────────── */
+function doCalc(){
+  const loc = document.getElementById('cLoc').value;
+  const subVal = document.getElementById('cSubject').value; // e.g. "full:36"
+  const intern = document.getElementById('cIntern').value;
+  const birth = parseInt(document.getElementById('cBirth').value);
+
+  const BASE = 120;
+  let residSaved = 0, internSaved = 0, birthSaved = birth * 3;
+  let rows = [];
+
+  rows.push({k:'기본 의무복무 기간', v:'120개월 (10년)', cls:''});
+
+  if(loc === 'outside'){
+    residSaved = 0; internSaved = 0;
+    rows.push({k:'레지던트 수련 산입', v:'0개월 (지역 外 → 불산입)', cls:'no'});
+    if(intern !== 'no') rows.push({k:'인턴 산입', v:'0개월 (지역 外 → 불산입)', cls:'no'});
+  } else {
+    const [type, mo] = subVal.split(':');
+    const months = parseInt(mo);
+    residSaved = type==='full' ? months : Math.floor(months/2);
+    const label = type==='full' ? `전부 산입` : `1/2 산입`;
+    rows.push({k:`레지던트 수련 (${months/12}년)`, v:`-${residSaved}개월 (${label})`, cls:'ok'});
+
+    if(intern === 'inside_yes'){
+      internSaved = 6;
+      rows.push({k:'인턴 1년 (지역 내, 1/2 산입)', v:'-6개월', cls:'ok'});
+    } else if(intern === 'outside_yes'){
+      internSaved = 0;
+      rows.push({k:'인턴 1년 (지역 外, 불산입)', v:'0개월', cls:'no'});
+    }
+  }
+
+  if(birth > 0){
+    rows.push({k:`출산 산입 (${birth}회 × 3개월)`, v:`-${birthSaved}개월`, cls:'ok'});
+  }
+
+  const rem = Math.max(0, BASE - residSaved - internSaved - birthSaved);
+  const yy = Math.floor(rem/12), mm = rem%12;
+  rows.push({k:'잔여 의무복무 기간', v:`${rem}개월`, cls:'total'});
+
+  document.getElementById('cRV').textContent = yy+'년'+(mm>0?' '+mm+'개월':'');
+  document.getElementById('cRS').textContent = `총 ${rem}개월 (병역·면허정지 등 추가 불산입 기간 별도)`;
+  document.getElementById('cDet').innerHTML = rows.map(r=>`
+    <div class="cdet-row ${r.cls==='total'?'total':''}">
+      <span class="ck">${r.k}</span>
+      <span class="cv" style="${r.cls==='ok'?'color:var(--green)':r.cls==='no'?'color:var(--accent)':''}">${r.v}</span>
+    </div>`).join('');
+  document.getElementById('cRes').classList.add('on');
+}
+</script>
+</body>
+</html>
